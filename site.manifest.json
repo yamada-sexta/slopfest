@@ -106,6 +106,10 @@
     "turnleaf/index.html",
     "turnleaf/style.css",
     "turnleaf/app.mjs",
-    "turnleaf/core.mjs"
+    "turnleaf/core.mjs",
+    "riffraff/index.html",
+    "riffraff/style.css",
+    "riffraff/app.mjs",
+    "riffraff/core.mjs"
   ]
 }

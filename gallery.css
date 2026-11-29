@@ -92,3 +92,9 @@ h2 span { float:right; font-size:26px; color:var(--muted); }
 .turnleaf-preview { background: #20362f; }
 .turnleaf-preview svg { width: 100%; height: 220px; margin-top: -17px; }
 .turnleaf-card .project-link { color: #f0c184; }
+
+.riffraff-preview { background:#182529; }
+.riffraff-preview svg { width:100%; height:220px; margin-top:-17px; }
+.riffraff-preview .preview-caption,.riffraff-card .project-meta { font-size:.75rem; }
+.riffraff-card .project-link { color:#efac87; font-size:.875rem; }
+.riffraff-card p { font-size:1rem; }

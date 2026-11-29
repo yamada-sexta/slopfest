@@ -1175,3 +1175,26 @@ census bounds and budgets, immutable receipts, labeled exports, real CLI custom
 programs and exit codes, and exclusive or rejected writes. All 358 Node tests
 pass. The vetted browser build remains 107 assets; this increment adds no
 dependencies or browser assets.
+
+## 2026-11-28 — A shuffle table for everyone
+
+Riffraff joins the browser gallery. Interleave a numbered deck by hand, follow
+cards by tapping them, plan a shortest single-card or double reveal, undo one
+shuffle, replay a whole word, or deal any even size from 2 to 64. The table,
+full SVG trail, cycle decomposition, and return period share the existing CLI
+engine. An unreachable pair or invalid replay leaves the loaded deck intact.
+Selecting the other followed card swaps their roles; smaller decks keep IDs
+and goals in range. A guided double-reveal setup finds `IO` on eight cards.
+
+Programmatic DOM checks cover every even deck size, 64 single-card routes,
+56 paired goals, selection swaps and keyboard focus, undo, presets, native
+numeric constraints, invalid draft preservation, the 128-shuffle boundary,
+and exact one- and two-card SVG downloads. Local HTTP checks verify all four
+browser assets and MIME types. Rendered and inspected the downloaded double
+reveal and 64-card diagrams. No browser surface is available, so the page's
+visual layout and responsive behavior remain unverified in a real browser.
+
+All 358 Node tests pass; the vetted static build contains 111 assets and the
+gallery lists 23 browser experiments. No dependencies were added. The CLI stays
+out of the Pages bundle; scratch checks and generated diagrams stay out of both
+the bundle and Git.

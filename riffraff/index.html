@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Shuffle a numbered deck, follow two cards, and find the shortest route to a double reveal.">
+  <title>Riffraff — A little sleight of order</title>
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../"><span>✳</span>SLOPFEST</a><span class="mono">A PERFECT-SHUFFLE TABLE</span></header>
+<main>
+  <section class="intro"><div><p class="eyebrow">A little sleight of order</p><h1>Riffraff</h1></div><p>Same cards, different company.<br>Split the deck. Interleave the halves.<br>Can you put two cards where you want them?</p></section>
+  <div class="workbench">
+    <section class="table panel" aria-labelledby="table-title">
+      <div class="section-head"><h2 id="table-title">At the table</h2><span class="mono" id="beat">0 / 128 shuffles</span></div>
+      <p id="message" class="message" role="status">Deal eight cards. Try an out-shuffle or set up a double reveal.</p>
+      <div id="cards" class="cards" aria-label="Current deck, top to bottom"></div>
+      <p class="caption">Top to bottom: read left to right, then down. Tap a card to follow its original ID.</p>
+      <div class="actions"><button id="out" type="button">Out-shuffle O</button><button id="in" type="button">In-shuffle I</button><button id="undo" type="button">Undo one</button><button id="fresh" type="button">Fresh deck</button></div>
+      <div class="loaded"><span class="eyebrow">Applied word</span><p id="applied" class="mono"></p><p id="following"></p></div>
+      <form id="word-form"><label for="word">Replay a word from a fresh deck</label><div class="input-action"><input id="word" class="mono" maxlength="128" autocomplete="off" spellcheck="false" placeholder="OIO (or leave empty)"><button type="submit">Replay</button></div><p id="word-error" class="error" role="alert"></p></form>
+      <details><summary>How perfect shuffles work</summary><p>Split into equal halves without changing their internal order. O starts with the top half; I starts with the bottom half. On eight fresh cards, O gives <span class="mono">1 5 2 6 3 7 4 8</span>. Each letter in a word is one shuffle, read left to right.</p><p id="period"></p><p id="cycles" class="mono cycles"></p></details>
+    </section>
+    <aside>
+      <section class="panel settings" aria-labelledby="reveal-title">
+        <h2 id="reveal-title">Plan a reveal</h2><p>Find a shortest extra word from the deck currently on the table.</p>
+        <form id="route-form">
+          <div class="pair-row"><label>Follow card<span class="select-wrap"><select id="card" aria-label="Follow card"></select></span></label><label>To position<input id="target" type="number" min="1" max="8" step="1" required value="8"></label></div>
+          <label class="check"><input id="pair" type="checkbox"> Place two cards together</label>
+          <fieldset id="second" hidden disabled><legend>Second card</legend><div class="pair-row"><label>Follow card<span class="select-wrap"><select id="partner" aria-label="Second card"></select></span></label><label>To position<input id="partner-target" type="number" min="1" max="8" step="1" required value="1"></label></div></fieldset>
+          <button class="primary" type="submit">Find shortest route</button>
+          <p id="route-error" class="error" role="alert"></p>
+        </form>
+        <button id="example" class="example" type="button">Set up a double reveal</button>
+        <p class="caption">Some pairs cannot be placed together. Opposite cards always stay opposite. The planner checks every reachable pair.</p>
+      </section>
+      <section class="panel settings" aria-labelledby="size-title"><h2 id="size-title">Set the table</h2><form id="size-form"><label for="size">Cards · any even size from 2 to 64</label><div class="input-action"><input id="size" type="number" min="2" max="64" step="2" value="8" required><button type="submit">Deal fresh</button></div><p id="size-error" class="error" role="alert"></p></form><p class="caption">A new size starts a fresh deck and keeps the followed IDs and goals in range.</p></section>
+    </aside>
+  </div>
+  <section class="panel trace-panel" aria-labelledby="trace-title"><div class="section-head"><h2 id="trace-title">Every shuffle leaves a trail</h2><button id="save" type="button">Save SVG</button></div><p id="trace-help">Columns read left to right in time. Rows are positions. Scroll the diagram to see the whole word; the solid orange and dashed teal paths distinguish two followed cards.</p><div id="trace" class="trace-scroll" tabindex="0" role="region" aria-label="Shuffle trace" aria-describedby="trace-help"></div></section>
+  <noscript><p>This table needs JavaScript. The source checkout also includes a Node.js command line lab.</p></noscript>
+</main>
+<footer><span>THE CARDS REMEMBER THEIR NAMES.</span><a href="../">BACK TO THE CABINET</a></footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

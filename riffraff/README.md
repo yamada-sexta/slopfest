@@ -1,8 +1,48 @@
 # Riffraff
 
-A small perfect-shuffle deck lab. Interleave two halves, follow an original card,
-find a shortest route for one or two cards, and inspect the cycles of a whole
+A small browser table and command line perfect-shuffle lab. Interleave two
+halves, follow an original card, find a shortest route for one or two cards,
+and inspect the cycles of a whole
 shuffle word. SVGs show the chosen cards' paths through every deck.
+
+## At the browser table
+
+Run `npm start` from the repository root with Node.js 20 or newer, then open
+**http://localhost:4173/riffraff/**. The published gallery also links to Riffraff.
+The static page needs no accounts, installation, or network services.
+
+The browser begins with eight fresh cards, with card 1 followed in orange.
+Cards read top to bottom, left to right and then down. Tap a card or choose its
+ID in the planner to follow it. Use **Out-shuffle O** and **In-shuffle I** to
+interleave the halves by hand. **Undo one** removes the final letter, including
+one letter of a planned route. **Fresh deck** clears the word while keeping the
+followed cards and target positions. All actions preserve original card IDs.
+
+**Find shortest route** appends a shortest extra word from the loaded deck to
+the chosen position. Turn on **Place two cards together** for a joint goal.
+Selecting the other followed card swaps their roles, so the two IDs stay distinct.
+An unreachable pair reports the exhaustive search and leaves the deck and trace
+unchanged. You can still explicitly save that current trace.
+
+Try **Set up a double reveal**, then **Find shortest route**: `IO` puts card 1 at
+position 3 and card 8 at position 6. The setup starts a fresh eight-card deck and
+selects those two goals. To see an impossible goal, go back to a fresh deck with
+cards 1 and 8 followed, then request positions 1 and 2.
+
+**Deal fresh** accepts every even deck size from 2 to 64. It resets the word,
+clamps followed IDs and goals into range, and keeps the two cards and two target
+positions distinct. **Replay** applies a whole uppercase O/I word from a fresh
+deck; an empty word is allowed. Invalid drafts leave the loaded deck intact.
+Planning always uses the deck on the table, even if a replay draft has not been
+applied. The 128-shuffle limit covers both manual and planned moves.
+
+The trail shows every frame at its natural size in a scrollable, keyboard-focusable
+region. The first followed card is orange; a second card is teal with a dashed
+path. **Save SVG** downloads the same full trace as `riffraff-shuffle.svg`.
+Open **How perfect shuffles work** for position cycles and the whole-word return
+period. All computation stays in this tab; reloading starts over.
+
+## On the command line
 
 Use Node.js 20 or newer, with no dependencies, from the repository root:
 
@@ -24,7 +64,7 @@ halves without changing the order within either half, then alternate cards:
 | `O` · out | Top half | `1 5 2 6 3 7 4 8` |
 | `I` · in | Bottom half | `5 1 6 2 7 3 8 4` |
 
-Words apply left to right. The default is eight cards and `OIO`, leaving
+Words apply left to right. The CLI default is eight cards and `OIO`, leaving
 `3 4 1 2 7 8 5 6`. Card 1 finishes in position 3. An explicit empty word
 (`''`) leaves the deck untouched. This models exact interleaving; card IDs
 are numbered identities rather than suits or ranks.
@@ -138,7 +178,7 @@ optional `route` (otherwise null). Analysis contains one-based `destinations`,
 `cycles`, and the exact `order` string. Frames contain the deck size and a
 top-to-bottom `cards` array.
 
-SVG writes refuse to replace files. Syntax, size, card, target, and combined-word
+CLI SVG writes refuse to replace files. Syntax, size, card, target, and combined-word
 errors are checked before any export. Success exits zero; an unreachable pair
 exits two; invalid input or failed I/O exits one. There are no implicit file
 writes, packages, random seeds, or network services. `--help` lists every option.
@@ -177,5 +217,12 @@ Mirror partners are checked across every supported size; separate short-word
 enumeration checks routes on 62- and 64-card decks. Pair receipts, two-path SVGs,
 exit codes, conflicting options, word limits, and failure-safe files are covered.
 
-This is a terminal experiment. The Pages bundle excludes the CLI, tests, and
-generated diagrams; use the source checkout to run it.
+For a browser smoke check: shuffle O then I, undo once, and replay `OIO`. Set up
+the double reveal and confirm `IO` reaches positions 3 and 6. Request the
+impossible 1-and-2 pair on a fresh eight-card deck, then verify the word and deck
+stay unchanged. Try a smaller deck, a 128-letter word, an invalid replay draft,
+and a two-card SVG download. Tab to the diagram to inspect overflow with the
+keyboard. Check narrow and wide layouts when a browser preview is available.
+
+The Pages manifest includes only this page's HTML, CSS, app, and shared engine.
+The CLI, tests, and generated diagrams stay out of the static bundle.
