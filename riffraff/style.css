@@ -60,6 +60,9 @@ details p { margin:16px 0 0; }
 .trace-scroll { overflow:auto; max-height:560px; margin:0 -24px; border-top:1px solid var(--line); border-radius:0 0 12px 12px; }
 .trace-scroll svg { display:block; max-width:none; margin:auto; }
 footer { gap:20px; flex-wrap:wrap; }
+.open-table { display:inline-block; margin-top:12px; color:var(--orange); text-decoration:underline; font-size:.875rem; }
+#share-message:empty { display:none; }
+#copy-link { width:100%; }
 [hidden] { display:none!important; }
 @media(max-width:1000px) { .workbench { grid-template-columns:minmax(0,1fr) 300px; gap:18px; }.panel { padding:20px; }.trace-scroll { margin:0 -20px; }.pair-row { gap:8px; }.input-action { flex-wrap:wrap; }.input-action input { min-width:80px; } }
 @media(max-width:780px) { .workbench { grid-template-columns:1fr; } aside { grid-template-columns:1fr 1fr; align-items:start; }.intro { align-items:start; }.intro>p { max-width:300px; }.input-action button { flex:1; } }

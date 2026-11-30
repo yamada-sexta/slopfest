@@ -110,6 +110,7 @@
     "riffraff/index.html",
     "riffraff/style.css",
     "riffraff/app.mjs",
-    "riffraff/core.mjs"
+    "riffraff/core.mjs",
+    "riffraff/links.mjs"
   ]
 }

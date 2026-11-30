@@ -40,7 +40,38 @@ The trail shows every frame at its natural size in a scrollable, keyboard-focusa
 region. The first followed card is orange; a second card is teal with a dashed
 path. **Save SVG** downloads the same full trace as `riffraff-shuffle.svg`.
 Open **How perfect shuffles work** for position cycles and the whole-word return
-period. All computation stays in this tab; reloading starts over.
+period. All computation stays in this tab.
+
+### Pass the deck
+
+**Copy table link** saves the loaded word, deck size, followed cards, and active
+reveal goals in a URL fragment. Opening it reconstructs the table without
+automatically solving the goals. An unreachable pair with distinct targets can
+be shared as a puzzle too. Unapplied replay drafts and inactive second-card
+settings are omitted. Targets must be valid and paired goals must be distinct.
+
+The saved link is also shown in a read-only field with **Open saved table**.
+If clipboard access is unavailable or denied, the field is selected for manual
+copying. Changing the table or a goal hides the old generated link; a delayed
+clipboard result cannot claim that it copied a later table. Copying does not
+change the current address or write anything to a server.
+
+Links keep the current host and page path. Use the published page for links
+others can open. Existing query parameters and login fields are removed from
+the copied URL. The versioned fragment contains only numbers and an O/I word;
+for example, this opens the unsolved eight-card double reveal:
+
+```text
+#v=1&n=8&w=&c=1&t=3&p=8&q=6
+```
+
+Both startup and later fragment changes validate every field before changing
+the table. Unsupported versions, unknown or duplicate fields, missing pairs,
+invalid goals, and oversized words are rejected. Bad links show an error and
+keep the existing deck; a bad startup link leaves the ordinary fresh deck ready
+to use. Without a fragment, startup deals eight cards. Reloading a saved link
+reopens its saved table; clearing a fragment while playing keeps the table on
+screen until the next reload.
 
 ## On the command line
 
@@ -205,7 +236,7 @@ npm test
 npm run build
 ```
 
-Fourteen tests compare all 4,064 words through six shuffles across all supported
+Eighteen tests compare all 4,064 words through six shuffles across all supported
 deck sizes with an independent cut-and-zip model. Physical repetitions verify
 cycle periods, including the 52-card cases. Separate word enumeration checks
 shortest routes on 492 shuffled-card cases. All 45,760 card-to-position pairs
@@ -216,6 +247,10 @@ sizes 2, 4, 6, 8, and 10, including impossible goals and O-before-I shortest tie
 Mirror partners are checked across every supported size; separate short-word
 enumeration checks routes on 62- and 64-card decks. Pair receipts, two-path SVGs,
 exit codes, conflicting options, word limits, and failure-safe files are covered.
+Link tests round-trip all 45,760 supported single-card goals and 3,136 eight-card
+paired goals, including unreachable pairs. They check maximum words and decks,
+frozen decoded state, malformed and partial links, version and field rejection,
+portable base paths, and removal of existing query and login data.
 
 For a browser smoke check: shuffle O then I, undo once, and replay `OIO`. Set up
 the double reveal and confirm `IO` reaches positions 3 and 6. Request the
@@ -223,6 +258,10 @@ impossible 1-and-2 pair on a fresh eight-card deck, then verify the word and dec
 stay unchanged. Try a smaller deck, a 128-letter word, an invalid replay draft,
 and a two-card SVG download. Tab to the diagram to inspect overflow with the
 keyboard. Check narrow and wide layouts when a browser preview is available.
+Copy an unsolved double reveal, open it in another tab, and verify that its goals
+are ready while its word stays empty. Check a changed fragment, a rejected link,
+and manual copying when clipboard access is denied.
 
-The Pages manifest includes only this page's HTML, CSS, app, and shared engine.
+The Pages manifest includes only this page's HTML, CSS, app, shared engine, and
+link codec.
 The CLI, tests, and generated diagrams stay out of the static bundle.

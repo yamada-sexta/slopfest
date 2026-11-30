@@ -1,10 +1,17 @@
 import { run, analyze, route, routePair, toSVG } from './core.mjs';
+import { decodeTable, tableURL } from './links.mjs';
 const $ = id => document.getElementById(id);
 let journey = run('',8);
 const current = () => journey.frames.at(-1);
 const selection = () => ({card:Number($('card').value),partner:$('pair').checked?Number($('partner').value):null});
 const say = text => { $('message').textContent = text; };
+let shareVersion = 0;
+function clearShare() {
+  shareVersion++; $('share-result').hidden=true; $('share-url').value='';
+  $('share-message').textContent=''; $('share-error').textContent='';
+}
 function render() {
+  clearShare();
   const {card,partner} = selection(), final = current(), report = analyze(journey);
   $('beat').textContent = `${journey.word.length} / 128 shuffles`;
   $('applied').textContent = journey.word || '(empty) · fresh deck';
@@ -78,7 +85,7 @@ $('pair').addEventListener('change',()=>{
   if($('card').value===$('partner').value) $('partner').value=$('card').value===String(journey.size)?'1':String(journey.size);
   $('route-error').textContent='';render();
 });
-for(const id of ['target','partner-target']) $(id).addEventListener('input',()=>{$('route-error').textContent='';});
+for(const id of ['target','partner-target']) $(id).addEventListener('input',()=>{$('route-error').textContent='';clearShare();});
 $('cards').addEventListener('click',event=>{
   const button=event.target.closest('button[data-card]');if(!button)return;
   const id=Number(button.dataset.card); follow(id);
@@ -103,4 +110,37 @@ $('save').addEventListener('click',()=>{
   const url=URL.createObjectURL(new Blob([toSVG(journey,selection())],{type:'image/svg+xml'}));
   const link=document.createElement('a');link.href=url;link.download='riffraff-shuffle.svg';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
+$('copy-link').addEventListener('click',async()=>{
+  clearShare(); const version=shareVersion;
+  try {
+    if(!$('route-form').reportValidity()) throw new Error('Choose valid target positions before sharing.');
+    const {card,partner}=selection();
+    const url=tableURL(document.location.href,{size:journey.size,word:journey.word,card,partner,
+      target:$('target').valueAsNumber,partnerTarget:partner===null?null:$('partner-target').valueAsNumber});
+    $('share-url').value=url; $('open-table').href=url; $('share-result').hidden=false;
+    $('copy-link').disabled=true;
+    let copied=false;
+    try {
+      const clipboard=document.defaultView.navigator.clipboard;
+      if(clipboard?.writeText){await clipboard.writeText(url);copied=true;}
+    }catch{} // A selectable link remains usable when clipboard permission fails.
+    if(version!==shareVersion)return;
+    $('share-message').textContent=copied?'Table link copied. It reopens this deck and these goals.':'Select and copy the table link below.';
+    if(!copied){$('share-url').focus();$('share-url').select();}
+  }catch(error){$('share-error').textContent=error.message;}
+  finally{$('copy-link').disabled=false;}
+});
+function openTable() {
+  clearShare();
+  try {
+    const state=decodeTable(document.location.hash); if(state===null)return;
+    // Decode the entire state before touching the currently loaded table.
+    deal(state.size); $('pair').checked=state.partner!==null;
+    $('card').value=String(state.card); $('target').value=String(state.target);
+    if(state.partner!==null){$('partner').value=String(state.partner);$('partner-target').value=String(state.partnerTarget);}
+    load(state.word); say('Opened a shared table. The saved word is applied; the reveal goals are ready to plan.');
+  }catch(error){$('share-error').textContent=`Could not open this table link: ${error.message} The table is unchanged.`;}
+}
+document.defaultView.addEventListener('hashchange',openTable);
 deal(8);
+openTable();

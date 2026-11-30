@@ -1198,3 +1198,29 @@ All 358 Node tests pass; the vetted static build contains 111 assets and the
 gallery lists 23 browser experiments. No dependencies were added. The CLI stays
 out of the Pages bundle; scratch checks and generated diagrams stay out of both
 the bundle and Git.
+
+## 2026-11-29 — Pass the deck
+
+Riffraff tables now travel as versioned URL fragments: applied word, deck size,
+followed cards, and reveal goals reopen exactly, without automatically solving
+the goals. Distinct unreachable pairs can be shared as puzzles. Copying omits
+unapplied replay drafts and removes existing query and login data. The generated
+link remains selectable when clipboard access is unavailable or denied.
+
+Startup and live fragment changes validate the whole table before replacing it.
+Malformed, partial, duplicate-field, unsupported-version, and oversized links
+leave the loaded deck intact. Editing the table hides old generated links, and
+a delayed clipboard result cannot display stale success after a state change.
+
+Four new tests round-trip all 45,760 single-card goals and 3,136 eight-card pair
+goals, plus maximum decks and words, malformed inputs, immutable decoded states,
+portable paths, and query/credential removal. Programmatic DOM checks cover
+startup and hash changes, rejected links, impossible goals, exact copy results,
+clipboard failure fallback, invalid goals, draft omission, and pending-copy
+invalidation. The existing table checks still pass. Local HTTP checks verify all
+five browser assets and MIME types. No browser surface is available, so real
+clipboard integration and visual layout remain unverified in a browser.
+
+All 362 Node tests pass. The vetted static build contains 112 assets, with no
+new dependencies. The project catalog and instructions describe the shareable
+table workflow; scratch checks and generated output remain outside Git.
