@@ -1,45 +1,45 @@
-# Slopfest 0.8.0 — Fold, cut, shuffle
+# Slopfest 0.9.0 — Pass the deck, keep the water
 
-Twenty-two browser experiments now live in the cabinet. This checkpoint opens
-Turnleaf and Twigfall in the gallery and adds two terminal labs.
+Twenty-three browser experiments now live in the cabinet. This checkpoint brings
+Riffraff to the browser and adds two terminal labs for queues and pouring.
 
-- **Turnleaf** folds a numbered paper strip left or right, tracks each panel's
-  face and layer, replays fold words, and saves highlighted SVGs. The browser
-  table starts flat and supports undo, panel lookup, and 1–64 panels.
-- **Twigfall** is a branch-cutting game: cut a branch and everything above it
-  falls. Play the deterministic gardener or pass turns with a friend. Custom
-  groves, full-turn undo, optional winning hints, and SVG downloads are included.
-- **Riffraff**, in the source archive, follows cards through perfect in/out
-  shuffles, finds shortest card routes, computes exact cycle periods, and
-  draws SVG card paths. Run `node riffraff/cli.mjs --help` with Node.js.
-- **Coinwake**, in the source archive, calculates exact coin-pattern race odds,
-  waiting times, and best counterpicks. Fixed-deadline forecasts include the
-  probability of still racing and the expected tosses watched before stopping.
-- **Starling** now compares normal and applicative evaluation orders, each
-  with its own limits, traces, and JSON receipt. Lambda compilation works in
-  both modes.
+- **Riffraff** is now a browser shuffle table. Interleave by hand, tap a card to
+  follow it, undo a shuffle, replay a word, or find a shortest single-card or
+  two-card reveal. Every even deck size from 2 to 64 is supported. Shared links
+  reopen the applied word and reveal goals, with validated fragments and a manual
+  copy fallback. SVG traces, cycle periods, and the CLI remain available.
+- **Tailspin**, in the source archive, runs a tiny queue language: read a letter,
+  remove a prefix, append its rule. Exact repeated queues prove cycles; bounded
+  runs keep unresolved behavior separate. A seed census groups starting words
+  that enter the same loop, regardless of entry phase. Text, JSON, and SVG output
+  are included. Run `node tailspin/cli.mjs --help`.
+- **Decant**, in the source archive, finds shortest full-pour routes among three
+  jugs without adding or losing water. Request an exact split, choose a custom
+  starting distribution, inspect the complete reachable atlas, or save a pouring
+  diagram. Impossible splits produce an exhaustive unreachable result. Run
+  `node decant/cli.mjs --help`.
 
-Extract `slopfest-site.zip` and serve its contents over HTTP.
+Extract `slopfest-site.zip` and serve its contents over HTTP:
 
 ```sh
 python3 -m http.server --bind 127.0.0.1
 ```
 
 Open the address printed by the server and choose an experiment from the
-gallery. All browser assets use relative URLs and work locally. The ZIP
-contains only 107 explicitly approved browser assets. Use the source archive
+gallery. Relative URLs support local serving and project hosting. The ZIP
+contains only 112 explicitly approved browser assets. Use the source archive
 for project instructions, tests, and terminal tools, which require Node.js
 20 or newer. The CUDA experiment lists its separate hardware requirements.
 
-All 339 Node tests pass. Riffraff checks 4,064 shuffle words against physical
-interleaving and routes all 45,760 supported card-to-position pairs. Coinwake
-checks exact probabilities and 1,386 deadline forecasts against independent
-enumeration. Twigfall checks all 2,056 small ordered groves and their reachable
-positions against a game-tree oracle. Starling's new order matches an independent
-redex selector on 15,764 terms.
+All 369 Node tests pass. Decant checks 19,683 goal queries and complete graphs
+for 19,683 starting distributions against a physical unit-by-unit model.
+Tailspin checks 4,557 small program/seed/deletion cases and 1,984 seeds across
+80 independently analyzed finite queue graphs. Riffraff link tests round-trip
+45,760 single-card goals and 3,136 paired goals, including impossible reveals.
 
-DOM checks cover all 247 Turnleaf fold words and Twigfall's presets, both turn
-modes, terminal moves, undo, invalid drafts, focus, bounds, and exact SVG
-downloads. Exported diagrams were rendered and inspected. A browser surface
-remains unavailable, so rendered page layouts for the new browser entries
-have not been verified.
+Programmatic DOM checks cover Riffraff's deck sizes, single and paired routing,
+undo, replay, focus, limits, invalid drafts, exact SVG downloads, shared-table
+startup and fragment changes, and denied or missing clipboard access. Exported
+SVGs were rendered and inspected. Browser preview remains unavailable: rendered
+page layouts for Riffraff, Turnleaf, and Twigfall, and native clipboard
+integration, have not been verified in a real browser.

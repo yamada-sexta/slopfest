@@ -13,7 +13,7 @@ the universal word ribbon, the sandpile, the map walker, the window puzzle, the
 two-row tapestry, the wagon-shunting puzzle, the paper-folding model, the dice
 forge, the billiards tracer, the domino index, the combinator reducer, the
 synchronizing machine lab, the branch-cutting game, the coin-pattern races,
-the perfect-shuffle deck lab, the queue language,
+the perfect-shuffle deck lab, the queue language, the pouring lab,
 the local server, and the release builder.
 You can also use
 `python3 -m http.server 4173 --bind 127.0.0.1`.
@@ -46,6 +46,7 @@ You can also use
 | [Coinwake](coinwake/) | Which coin word arrives first? A terminal lab with exact odds, waiting times, deadline forecasts, overlapping matches, biased coins, and a search for the best counterpick. |
 | [Riffraff](riffraff/) | A browser shuffle table and CLI. Interleave a deck, plan a shortest two-card reveal, undo, replay, share tables and goals as links, inspect cycle periods, and save SVG traces. |
 | [Tailspin](tailspin/) | A tiny queue language: read a letter, cut a prefix, append a rule. Trace one seed or census every short starting word, group shared loops, and save SVG strips and atlases. |
+| [Decant](decant/) | A closed three-jug pouring lab. Find a shortest route to an exact split, inspect every reachable distribution, prove unreachable goals, and save SVG pouring traces. |
 | [CUDA name game](cuda-name-game/) | A 20-variant CUDA naming/flag investigation on Ampere and Turing, with FP32 tasks and FP16/BF16/INT8/INT4 GEMMs. Repeated timings, correctness oracles, and a reproducible PTXAS disassembly/debugger proof of the name check. |
 
 ## A living playground

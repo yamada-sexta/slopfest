@@ -1224,3 +1224,26 @@ clipboard integration and visual layout remain unverified in a browser.
 All 362 Node tests pass. The vetted static build contains 112 assets, with no
 new dependencies. The project catalog and instructions describe the shareable
 table workflow; scratch checks and generated output remain outside Git.
+
+## 2026-11-30 — Keep all the water
+
+Added Decant, a terminal three-jug pouring lab. Full pours conserve the water;
+the solver finds a shortest route to an exact split or exhausts the complete
+reachable set. Custom capacities and partially filled starts, a minimum-depth
+atlas, full JSON graphs, and exclusive SVG route exports are included. The
+default 8/5/3 set reaches 4/4/0 in seven pours among 16 reachable distributions.
+Rendered and inspected the default, empty-jug, and 23-pour diagrams; the long
+route explicitly marks omitted middle frames while retaining the full JSON.
+
+Seven new tests compare all 19,683 small-capacity goal queries and complete
+graphs for all 19,683 small starting distributions with an independent physical
+unit-by-unit model. Tests also cover shortest ties, conservation, full-pour
+boundaries, maximum capacities, sparse and malformed tuples, immutable records,
+honest SVG gaps, real CLI receipts, and exclusive or suppressed file writes.
+All 369 Node tests pass, and the vetted static build remains 112 browser assets.
+
+Prepared the 0.9.0 checkpoint for Riffraff's browser table and shared links, the
+Tailspin queue language and seed census, and Decant. The release workflow retests
+and packages only manifest-listed browser assets; terminal tools ship in source.
+Release notes retain the real-browser layout and native clipboard verification
+limits. Generated diagrams, scratch checks, and archives stay outside Git.
