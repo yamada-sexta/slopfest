@@ -1247,3 +1247,25 @@ Tailspin queue language and seed census, and Decant. The release workflow retest
 and packages only manifest-listed browser assets; terminal tools ship in source.
 Release notes retain the real-browser layout and native clipboard verification
 limits. Generated diagrams, scratch checks, and archives stay outside Git.
+
+## 2026-12-01 — A gentler way to pour
+
+Decant now compares fewest pours with least total transferred water. The new
+water strategy minimizes handled units, then pour count, then jug order, using
+positive-cost Dijkstra search over the complete reachable graph. The amount
+transferred counts the same water again each time it moves; the conserved total
+stays unchanged. With 4/3/1 capacities, a 2/2/0 split takes three pours moving
+five units, or four pours moving four units.
+
+CLI comparison prints both routes or returns both exact JSON receipts. Each
+records its objective and transferred total. Atlas depths keep their original
+minimum-pour meaning, and SVG headers and footers label the chosen objective.
+Rendered and inspected both routes of the three-pour/four-pour example.
+
+Six new tests compare all 2,744 small-capacity goals and every reachable goal
+from 729 small starting distributions with independent bounded-path dynamic
+programming on a unit-by-unit physical graph. They check costs and both tie
+rules, the tradeoff example, unchanged atlas depths, zero and unreachable costs,
+frozen receipts, objective-labeled SVGs, real CLI comparison output, and rejected
+or exclusive exports. All 375 Node tests pass. The vetted static build remains
+112 assets; this terminal increment adds no dependencies or browser assets.

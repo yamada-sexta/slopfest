@@ -4,6 +4,7 @@ A closed three-jug pouring lab. Start with a little water, pour until a jug is
 empty or another is full, and ask for an exact split. Decant finds a shortest
 route or exhausts every reachable distribution and reports that none exists.
 An SVG keeps the route as a stack of little glass diagrams.
+Choose between fewest pours and least total transferred water, or compare both.
 
 Use Node.js 20 or newer, with no dependencies, from the repository root:
 
@@ -65,6 +66,43 @@ set does not contain it; a different-total goal also exits two. Exit one means
 invalid input or failed I/O. There are no incomplete-search or timeout results:
 the supported integer capacities bound the entire state space.
 
+## Fewer pours or less handling?
+
+`--strategy pours` is the default: minimize the number of pours, retaining the
+jug-order tie rule above. `--strategy water` minimizes the **sum of transferred
+amounts**, then the number of pours, then the same jug order. A unit counts again
+every time it moves between jugs; this measures handling, not water consumed.
+The conserved total never changes under either strategy.
+
+```sh
+node decant/cli.mjs --caps 4,3,1 --goal 2,2,0 --compare
+node decant/cli.mjs --caps 4,3,1 --goal 2,2,0 --strategy water --json
+```
+
+Starting with four units in the first jug gives a small tradeoff:
+
+| Objective | Jug pairs poured | Pours | Total transferred |
+| --- | --- | --- | --- |
+| Fewest pours | `1 to 2`, `2 to 3`, `3 to 1` | 3 | 5 units |
+| Least transfer | `1 to 3`, `3 to 2`, `1 to 3`, `3 to 2` | 4 | 4 units |
+
+The second route carries one unit at a time through the smallest jug. It takes
+an extra pour while reducing the total amount handled. On the default 8/5/3
+split, both objectives choose seven pours and 22 transferred units.
+
+The water planner uses Dijkstra's algorithm on the complete graph, with each
+edge's actual transferred amount as its positive cost. Tie labels retain pour
+count and the action sequence. Both strategies explore the same reachable
+distributions. Atlas `depth` **always means fewest pours**; a least-transfer
+route can use more moves than that depth.
+
+`--compare` prints the two complete routes in pours/water order. With `--json`,
+it returns `{comparison: [poursReceipt, waterReceipt]}`; each receipt includes
+its own strategy, cost, frames, and complete graph. `--atlas` prints the common
+minimum-pour atlas once. Exit two still means an unreachable goal. Comparison
+cannot be combined with `--strategy` or `--svg`: choose a strategy explicitly
+to export one route. These conflicts are rejected before writing a file.
+
 ## Keep the glass
 
 Choose unused filenames in ignored scratch space:
@@ -73,12 +111,14 @@ Choose unused filenames in ignored scratch space:
 mkdir -p .local
 node decant/cli.mjs --svg .local/split-water.svg
 node decant/cli.mjs --caps 24,23,1 --goal 12,12,0 --svg .local/long-pour.svg
+node decant/cli.mjs --caps 4,3,1 --goal 2,2,0 --strategy water --svg .local/less-handling.svg
 ```
 
 Each frame shows all three jugs. Water heights use one shared scale, so a unit
 has the same height in every jug; jug capacities differ visually. Labels show
 volume / capacity. The final frame has golden outlines. Each pour is labeled
 with its source, destination, and transferred amount.
+The header and footer identify the selected objective and its transferred total.
 
 SVGs show at most 12 route frames, retaining the first six and last six with an
 explicit omitted-frame count for longer routes. Full moves and frames always
@@ -94,19 +134,23 @@ full first jug. `pour(state, source, target)` returns a new state without changi
 its source. Jug numbers are one-based. A no-op pour, identical jug pair, invalid
 jug, sparse tuple, or out-of-range amount is an error.
 
-`plan(state = make(), goal = [4,4,0])` returns a frozen receipt with:
+`plan(state = make(), goal = [4,4,0], {strategy: 'pours'})` returns a frozen receipt with:
 
 - `capacities`, `start`, `goal`, `total`, and `reachable`.
-- `states`: reachable `{volumes, depth}` records in breadth-first order.
+- `strategy`: `pours` or `water`; `transferred`: the sum of route amounts, or
+  null if unreachable. A zero-pour route transfers zero units.
+- `states`: reachable `{volumes, depth}` records in breadth-first order, with
+  minimum-pour depths regardless of the chosen strategy.
 - `edges`: `{from, to, source, target, amount}` records for every legal pour.
   `from` and `to` are **zero-based indices** into `states`; jug numbers are one-based.
-- `moves`: a shortest array of `{source, target, amount}`, or null if unreachable.
+- `moves`: an optimal array of `{source, target, amount}` for the selected
+  strategy, or null if unreachable.
 - `frames`: volume triples along the route, including its start and goal; empty
   if unreachable. A zero-pour route has one frame.
 
 `toSVG(receipt, {maxFrames: 12})` accepts a diagram limit from 2 through 32 and
 requires a reachable plan. States and plans must be engine-created objects. To
-replay serialized data, call `make` and `plan` again. All exposed arrays and
+replay serialized data, call `make` and `plan` again with the recorded strategy. All exposed arrays and
 records are frozen, including nested volume triples.
 
 ## Verify
@@ -117,13 +161,18 @@ npm test
 npm run build
 ```
 
-Seven tests compare all 19,683 small-capacity goal queries with an independent
+Thirteen tests compare all 19,683 small-capacity goal queries with an independent
 unit-by-unit pouring model for capacities 1 through 6, including shortest ties
 and impossibility. They also
 check complete graphs for all 19,683 small starting distributions. Further tests
 cover conserved totals, full-pour boundaries, empty and full sets, maximum
 capacities, sparse or malformed inputs, immutability, honest SVG gaps, exact CLI
 receipts, exit codes, custom starts, and exclusive or suppressed exports.
+Weighted checks compare all 2,744 small-capacity goals and every reachable goal
+from 729 small starting distributions with independent dynamic programming over
+bounded path lengths. They verify cost, pour-count and jug-order ties, the
+three-pour/four-pour tradeoff, unchanged atlas depths, zero and unreachable costs,
+frozen receipts, labeled SVGs, real CLI comparison output, and rejected exports.
 
 This terminal experiment uses the source checkout. The Pages manifest excludes
 its CLI, tests, and generated diagrams; it adds no browser assets or dependencies.
