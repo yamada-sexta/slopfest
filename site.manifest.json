@@ -111,6 +111,10 @@
     "riffraff/style.css",
     "riffraff/app.mjs",
     "riffraff/core.mjs",
-    "riffraff/links.mjs"
+    "riffraff/links.mjs",
+    "decant/index.html",
+    "decant/style.css",
+    "decant/app.mjs",
+    "decant/core.mjs"
   ]
 }

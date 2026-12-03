@@ -1269,3 +1269,30 @@ rules, the tradeoff example, unchanged atlas depths, zero and unreachable costs,
 frozen receipts, objective-labeled SVGs, real CLI comparison output, and rejected
 or exclusive exports. All 375 Node tests pass. The vetted static build remains
 112 assets; this terminal increment adds no dependencies or browser assets.
+
+## 2026-12-02 — Take the jugs
+
+Decant joins the browser gallery as a hands-on pouring table. Choose a source
+and destination, cancel a selection, undo pours, reset an attempt, or follow
+one-step hints under either objective. Four presets include the original split,
+the three-pour/four-pour tradeoff, an impossible odd goal, and a partially filled
+start. A custom nine-field form validates before replacing the loaded attempt;
+unapplied and invalid drafts survive play, undo, reset, and objective changes.
+
+The table shows current volumes, capacity-scaled water heights, dashed goal
+levels, and attempt counters. Its remaining-plan SVG and reachable atlas share
+the CLI engine. Downloads describe the optimal route from the current fill;
+history retains the whole attempt while explicitly displaying its latest 20
+pours. Unreachable and already-achieved goals have distinct control states.
+
+Programmatic DOM checks cover all solvable presets under both objectives,
+128 first-pour cases, capacities through 24, manual selection and focus,
+undo/reset, hints, empty/full starts, impossible and mismatched goals, history
+overflow and full undo, native and semantic invalid drafts, and exact SVG
+downloads. Local HTTP checks verify all four browser assets and MIME types.
+Rendered and inspected both downloaded tradeoff diagrams. Browser preview is
+unavailable, so rendered page layout and responsive behavior remain unverified.
+
+All 375 Node tests pass. The vetted static build now contains 116 assets, and
+the gallery lists 24 browser experiments. No dependencies were added; scratch
+checks and generated diagrams remain outside Git and the Pages bundle.

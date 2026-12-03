@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decant — Keep all the water</title>
+<meta name="description" content="A three-jug pouring table. Make an exact split, undo pours, and compare fewest moves with least handling.">
+<link rel="stylesheet" href="../shared.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../"><span>✳</span>SLOPFEST</a><span class="mono">THREE JUGS. NOT A DROP MORE.</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">Keep all the water</p><h1>Decant</h1></div><p>Select a source jug, then its destination.<br>Every pour runs until one empties or the other fills.<br>Find the split without adding or losing a drop.</p></section>
+<div class="workbench">
+<section class="panel table" aria-labelledby="table-title">
+  <div class="section-head"><h2 id="table-title">At the table</h2><span class="mono" id="total"></span></div>
+  <p id="message" class="message" role="status"></p>
+  <p class="goal">Goal <strong id="goal" class="mono"></strong></p>
+  <div id="jugs" class="jugs" aria-label="Pouring jugs"></div>
+  <p class="caption">Dashed gold marks are goal levels. All three jugs use the same water-height scale.</p>
+  <div class="counters"><p><strong id="pours-made">0</strong> pours made</p><p><strong id="handled">0</strong> units handled</p></div>
+  <div class="actions"><button id="undo" type="button">Undo pour</button><button id="reset" type="button">Reset attempt</button></div>
+  <section class="planner" aria-labelledby="planner-title"><h2 id="planner-title">A little help</h2><p id="remaining"></p><div class="actions"><button id="hint" class="primary" type="button">Show next pour</button><button id="apply-hint" type="button">Pour the hint</button></div><p id="hint-text" role="status" class="hint"></p></section>
+  <details><summary>Your pours</summary><p id="history-caption" class="caption"></p><ol id="history"></ol></details>
+</section>
+<aside>
+<section class="panel settings" aria-labelledby="setup-title"><h2 id="setup-title">Choose a table</h2><div class="preset-grid"><button type="button" data-preset="split">The half-and-half</button><button type="button" data-preset="gentle">Two ways to split</button><button type="button" data-preset="odd">Odd goal, even jugs</button><button type="button" data-preset="partial">A head start</button></div><label class="objective">Planning objective<span class="select-wrap"><select id="strategy"><option value="pours">Fewest pours</option><option value="water">Least transferred water</option></select></span></label><p class="caption">Water transferred counts a unit again each time it is poured. A gentler route can take more pours.</p></section>
+<section class="panel settings" aria-labelledby="custom-title"><h2 id="custom-title">Make your own</h2><p class="caption">Three capacities, a starting fill, and the exact goal. Apply to begin a new attempt.</p><form id="config-form"><div class="input-grid"><span></span><span>Jug 1</span><span>Jug 2</span><span>Jug 3</span><span>Capacity</span><input id="cap-1" aria-label="Jug 1 capacity" type="number" min="1" max="24" step="1" value="8" required><input id="cap-2" aria-label="Jug 2 capacity" type="number" min="1" max="24" step="1" value="5" required><input id="cap-3" aria-label="Jug 3 capacity" type="number" min="1" max="24" step="1" value="3" required><span>Start</span><input id="start-1" aria-label="Jug 1 starting volume" type="number" min="0" max="24" step="1" value="8" required><input id="start-2" aria-label="Jug 2 starting volume" type="number" min="0" max="24" step="1" value="0" required><input id="start-3" aria-label="Jug 3 starting volume" type="number" min="0" max="24" step="1" value="0" required><span>Goal</span><input id="goal-1" aria-label="Jug 1 goal volume" type="number" min="0" max="24" step="1" value="4" required><input id="goal-2" aria-label="Jug 2 goal volume" type="number" min="0" max="24" step="1" value="4" required><input id="goal-3" aria-label="Jug 3 goal volume" type="number" min="0" max="24" step="1" value="0" required></div><button type="submit" class="apply">Apply table</button><p id="config-error" class="error" role="alert"></p></form><p class="caption">Capacities are 1–24 whole units. Start and goal volumes must fit their jugs. A different goal total is allowed, but cannot be reached.</p></section>
+</aside>
+</div>
+<section class="panel plan-panel" aria-labelledby="route-title"><div class="section-head"><h2 id="route-title">From here to the goal</h2><button id="save" type="button">Save remaining route SVG</button></div><p id="plan-note"></p><details id="route-details"><summary>Reveal the remaining route</summary><div id="route" class="route-scroll" tabindex="0" role="region" aria-label="Remaining pouring route"></div></details><details class="atlas-details"><summary>Every distribution reachable from here</summary><p class="caption">These depths always count minimum pours, even when the planner minimizes water handling.</p><ul id="atlas" class="atlas"></ul></details></section>
+<noscript><p>This table needs JavaScript. The source checkout also includes a Node.js command line lab.</p></noscript>
+</main>
+<footer><span>NOT A DROP MORE. NOT A DROP LESS.</span><a href="../">BACK TO THE CABINET</a></footer>
+<script type="module" src="app.mjs"></script>
+</body></html>

@@ -1,10 +1,56 @@
 # Decant
 
-A closed three-jug pouring lab. Start with a little water, pour until a jug is
-empty or another is full, and ask for an exact split. Decant finds a shortest
+A browser table and CLI for closed three-jug pouring. Start with a little water,
+pour until a jug is empty or another is full, and ask for an exact split. Decant finds a shortest
 route or exhausts every reachable distribution and reports that none exists.
 An SVG keeps the route as a stack of little glass diagrams.
 Choose between fewest pours and least total transferred water, or compare both.
+
+## At the browser table
+
+Run `npm start` from the repository root with Node.js 20 or newer, then open
+**http://localhost:4173/decant/**. The published gallery also links to Decant.
+The static table needs no accounts or dependency installation.
+
+Select a nonempty jug, then a destination with room. The pour always finishes
+when the source empties or the destination fills. Select the source again to
+cancel. Buttons work with Tab and Enter as well as clicks. The large number is
+the current volume; capacity and goal are written below it. Dashed gold marks
+show goal levels, and all jugs use the same water-height scale.
+
+The default **half-and-half** table asks for `4,4,0` in `8,5,3` jugs. **Undo pour**
+restores the previous fill. **Reset attempt** restores the loaded starting fill
+and clears the counters. **Show next pour** reveals one optimal move from the
+current fill; **Pour the hint** executes just that move. Every applied pour,
+undo, reset, or objective change hides the old hint.
+
+**Planning objective** chooses fewest pours or least transferred water. It keeps
+your current fill, past pours, and handled-water counter. The remaining plan
+optimizes future moves from here; it does not claim that earlier manual moves
+were optimal. Try **Two ways to split**, then switch objectives to see the
+three-pour/four-pour tradeoff described below. **Odd goal, even jugs** is an
+unreachable target; the disabled hint and export controls reflect that result.
+**A head start** demonstrates a partially filled starting set.
+
+The custom form accepts three capacities, starting fills, and goal fills. Apply
+it to start a new attempt. All fields are checked before replacing the table;
+invalid drafts remain editable while the loaded attempt stays intact. Playing,
+undoing, resetting, or changing the objective preserves unapplied drafts. A
+preset or a valid application replaces them. A different-total goal is allowed
+and clearly reported as unreachable, without adding drains or refills.
+
+**Reveal the remaining route** shows the selected optimal plan from the current
+fill. **Save remaining route SVG** downloads that same plan, including a
+zero-pour diagram when the goal is already present. It is not a history of past
+manual pours. **Every distribution reachable from here** lists the complete
+atlas; its depths always count minimum pours under either objective.
+
+The history displays the latest 20 pours with an explicit count when older ones
+are omitted; undo retains the whole attempt. The goal is not a terminal state:
+you can keep experimenting, then undo or reset. All state stays in the tab;
+reloading opens the default table again.
+
+## On the command line
 
 Use Node.js 20 or newer, with no dependencies, from the repository root:
 
@@ -174,5 +220,12 @@ bounded path lengths. They verify cost, pour-count and jug-order ties, the
 three-pour/four-pour tradeoff, unchanged atlas depths, zero and unreachable costs,
 frozen receipts, labeled SVGs, real CLI comparison output, and rejected exports.
 
-This terminal experiment uses the source checkout. The Pages manifest excludes
-its CLI, tests, and generated diagrams; it adds no browser assets or dependencies.
+For a browser smoke check, pour jug 1 into 2 on the default table and confirm
+`3,5,0`, then undo. Follow hints to the goal under both objectives. On **Two ways
+to split**, fewest-pour hints take three moves and least-transfer hints take
+four. Test the impossible preset, an invalid custom draft, empty and full starts,
+reset, history overflow, and a remaining-route download after a manual pour.
+Check narrow and wide layouts when a browser preview is available.
+
+The Pages manifest includes the HTML, CSS, app, and shared engine. The CLI,
+tests, and generated diagrams stay out of the bundle. No dependencies are added.
