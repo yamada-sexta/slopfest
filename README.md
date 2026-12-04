@@ -31,7 +31,7 @@ You can also use
 | [Counterspell](counterspell/) | A reversible byte language with a browser workbench and CLI. Watch the bits, step either way, generate an inverse spell, and recover every starting byte. |
 | [Chorusfield](chorusfield/) | A meadow of little clocks. Nudge a light, change who it hears, and watch one chorus or two separate choirs find their timing. SVG stills included. |
 | [Wordloop](wordloop/) | Every possible short word exactly once on a circular ribbon. Walk a lap, find a word, inspect the join, and save the ring as SVG. |
-| [Crumble](crumble/) | A little sandpile avalanche. Drop grains, follow parallel waves, inspect the toppling heat map, and compare two orders of falling. SVG postcards included. |
+| [Crumble](crumble/) | A browser sandpile and terminal avalanche ledger. Drop grains, follow waves, tally each avalanche, inspect the odometer, compare legal firing orders, and save SVG postcards. |
 | [Detour](detour/) | A map language with a browser workbench and CLI. Follow the cursor, inspect its byte pocket, step backward, prove repeating routes, and save SVG footprints at any point. |
 | [Knockturn](knockturn/) | Put a little building to sleep. Six cross-toggle window puzzles, undo, provably shortest hints, quiet-plan overlays, and SVG postcards. |
 | [Backstitch](backstitch/) | A reversible tapestry with a browser loom and CLI. Weave, forget the drawing, and bring every bit home from two live rows. Custom seeds, 256 rules, and SVG cloths. |

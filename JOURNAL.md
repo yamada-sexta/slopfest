@@ -1296,3 +1296,29 @@ unavailable, so rendered page layout and responsive behavior remain unverified.
 All 375 Node tests pass. The vetted static build now contains 116 assets, and
 the gallery lists 24 browser experiments. No dependencies were added; scratch
 checks and generated diagrams remain outside Git and the Pages bundle.
+
+## 2026-12-03 — One grain, a whole conversation
+
+Crumble gains a terminal avalanche ledger using its existing sandpile engine.
+Choose an odd board, a stable bed of zero to three grains per cell, and an ordered
+series of custom drops. Each avalanche settles before the next arrival. Rows
+record individual topplings, distinct cells that toppled, escaped grains, and the
+remaining total. Final JSON includes ordinary arrays for heights, input, and
+odometer; the combined input is checked under FIFO and LIFO queue schedules.
+Queue visits are explicitly distinct from topplings, time, and parallel waves.
+
+The CLI exports either final grain heights or cumulative work through the shared
+SVG serializer, refuses overwrites, and reports export failures before printing a
+success receipt. The whole experiment is validated against the shared input
+budget first. The API also supports empty drop sequences for a stable bed alone.
+No browser code or engine behavior changes.
+
+Six new tests compare 144 varied multi-drop experiments against an independent
+single-topple interpreter, both queue orders, and reversed arrival order. They
+check every avalanche's ledger, local per-cell conservation, largest inputs,
+empty/default cases, caller ownership, bad coordinates and budgets, actual CLI
+JSON/text, exact SVG bytes for both layers, and refused overwrite/error paths.
+Rendered and inspected the five-by-five carpet cascade and a two-heap work map.
+One grain on the carpet triggers 35 topplings across all 25 cells, drains 20, and
+leaves 56. All 381 Node tests pass; the static build remains 116 assets. No new
+dependencies, browser assets, or generated diagrams enter Git or Pages.
