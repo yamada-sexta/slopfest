@@ -1322,3 +1322,30 @@ Rendered and inspected the five-by-five carpet cascade and a two-heap work map.
 One grain on the carpet triggers 35 topplings across all 25 cells, drains 20, and
 leaves 56. All 381 Node tests pass; the static build remains 116 assets. No new
 dependencies, browser assets, or generated diagrams enter Git or Pages.
+
+## 2026-12-04 — One coin tells on itself
+
+Telltale is a new terminal balance-scale detective toy. Choose three to nine
+coins, assume exactly one is heavy or light, and record equal-pan observations.
+The engine keeps exact coin-and-weight suspects, clears normal coins, and uses
+those normal coins as ballast when useful. A contradictory observation reports
+its position; repeated consistent evidence is harmless. Histories and receipts
+are copied, normalized, and deeply frozen without altering caller data.
+
+The next question exhaustively minimizes the largest outcome group, then squared
+group sizes, coins weighed, and numbered pans. Mirrored weighings are counted
+once. The report explains left-heavy, balanced, and right-heavy groups, including
+impossible outcomes. This is a local next-question optimum, with no claim of a
+globally shortest adaptive strategy. JSON preserves the full reasoning state;
+SVG question cards label pans and suspects, and solved cards name the coin.
+Exports refuse overwrites and fail before printing a success receipt.
+
+Seven tests compare every one of 321 first observations on three to six coins
+with full physical-mass sums and a separate combination-based optimizer. Adaptive
+play identifies all 84 hidden states across every supported coin count, with
+strictly narrowing branches. Further checks cover ballast, mirror symmetry,
+repeated evidence, contradictions, validation, immutability, actual CLI output,
+exact SVG bytes, and failed/exclusive exports. Rendered and inspected fresh,
+ballast-assisted, and solved cards. All 388 repository tests pass; the static
+build remains 116 assets. No dependencies or browser assets are added, and
+scratch receipts and rendered cards stay outside Git and Pages.
