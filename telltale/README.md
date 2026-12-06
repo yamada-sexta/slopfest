@@ -73,6 +73,49 @@ strategy. It makes no globally shortest decision-tree claim. Each recommended
 question narrows every possible branch; feed back the observed result until a
 single state remains. All supported hidden states are exercised in the tests.
 
+## Plan the whole investigation
+
+```sh
+node telltale/cli.mjs --coins 4 --plan
+node telltale/cli.mjs --coins 9 --plan --json
+node telltale/cli.mjs --coins 3 --weigh 1:2:L --plan
+node telltale/cli.mjs --coins 9 --plan --svg .local/telltale-plan.svg
+```
+
+Create `.local` first when exporting there. `--plan` finds a complete adaptive
+strategy from the current suspects. At each question, use its numbered pans,
+then follow `L`, `B`, or `R`. Every reachable leaf identifies both the coin and
+whether it is heavy or light. Impossible outcomes are shown explicitly. Earlier
+observations remain assumptions; the displayed depth counts **more** weighings.
+A solved starting state has depth zero and one identified leaf.
+
+The strategy's maximum path length is the smallest possible among all adaptive
+plans using legal equal-pan weighings on these coins. The search starts with the
+counting bound: d weighings have at most `3^d` outcome paths. It tests increasing
+depth budgets using exact hypothesis subsets, rejecting questions with any group
+that cannot fit into the remaining depth. All nonempty branches must admit a
+complete subplan. A question that leaves every suspect in one group provides no
+information and can be skipped. Subset/depth memoization avoids repeating work.
+
+The counting bound alone is not always achievable. Four fresh coins have eight
+heavy/light states, so two weighings have enough abstract paths. But weighing
+one against one leaves four suspects after balance; weighing two against two
+leaves four after either imbalance. One further weighing has only three results,
+so both first-question shapes fail. The exact optimum is three weighings.
+Three fresh coins need two; five through nine fresh coins need three.
+
+Among feasible questions at a tested depth, the engine uses the next-question
+ranking described above. This is deterministic, but it **does not minimize
+average path length**, total coins handled, or the number of question nodes.
+Subplans fit their inherited budgets; they are not each separately optimized.
+The root plan's worst-case depth is exact. The existing default mode continues
+to optimize just the next question.
+
+Text and JSON contain the entire tree. With `--plan`, `--svg` exports the entire
+indented tree with labeled result branches, including impossible ones. No rows
+are omitted. Larger plans make tall, zoomable drawings. The same exclusive-write
+and error behavior applies to both kinds of SVG export.
+
 ## Keep a question card
 
 ```sh
@@ -98,6 +141,17 @@ receipt contains `coins`, normalized `history` with remaining counts,
 `considered` is zero. Analysis copies caller arrays without freezing or mutating
 them. SVG accepts only original engine receipts.
 
+`plan(analysisReceipt)` and `planToSVG(planReceipt)` accept original receipts
+from their respective engines. Plan receipts are deeply frozen and include
+`coins`, `history`, initial `candidates`, `informationBound`, `depth`, `optimal`,
+question-node count `weighings`, identified-leaf count `identified`, impossible
+leaf count `impossible`, and `tree`. Every tree node has `id`, `status`,
+`remaining`, and its actual subtree `depth`. A `weigh` node adds `left`, `right`,
+and three `branches`, each `{result, tree}`. An `identified` node adds `suspect`.
+An `impossible` node has zero remaining states. IDs follow preorder, visiting
+L, B, then R. `informationBound` is the root's counting bound, which can be
+strictly smaller than `depth`. A JSON copy is data, not an authenticated receipt.
+
 ```sh
 node --test telltale/test/*.test.mjs
 npm test
@@ -110,6 +164,14 @@ observations on 3–6 coins, every optimization tie rule, all 84 adaptive hidden
 states on 3–9 coins, strict branch narrowing, normal ballast, mirrored and
 repeated evidence, contradiction location, malformed input, ownership and
 freezing, real CLI receipts, SVG labels and exact bytes, and exclusive exports.
+
+Six more tests verify complete physical branching and all 84 hidden routes,
+then check all 321 first-observation cases on 3–6 coins. The 308 valid cases have
+plans whose depths agree with an independent combination-based feasibility
+search; the other 13 observations contradict the model. They check the
+four-coin counting-bound gap, ballast, zero-depth plans, repeated evidence,
+immutable/authenticated receipts, all SVG rows, actual CLI trees and exports,
+exclusive writes, failed exports, and preservation of default analysis.
 
 This terminal project adds no dependencies or browser assets. Its CLI, tests,
 and generated cards stay outside the allowlisted Pages bundle.

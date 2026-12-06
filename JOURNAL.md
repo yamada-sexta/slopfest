@@ -1349,3 +1349,35 @@ exact SVG bytes, and failed/exclusive exports. Rendered and inspected fresh,
 ballast-assisted, and solved cards. All 388 repository tests pass; the static
 build remains 116 assets. No dependencies or browser assets are added, and
 scratch receipts and rendered cards stay outside Git and Pages.
+
+## 2026-12-06 — The whole investigation
+
+Telltale can now plan every remaining weighing with `--plan`. The exact search
+starts at the ternary counting bound and tests increasing depth budgets. Every
+nonempty outcome must admit a complete subplan. Exact hypothesis masks,
+subset/depth memoization, and strictly informative questions keep the finite
+search small. Feasible questions retain the existing deterministic ranking.
+The resulting root depth is the minimum possible worst-case number of future
+weighings; average depth and each inherited subplan are not separately optimized.
+
+A useful counterexample makes the guarantee concrete: four fresh coins have
+eight heavy/light states, but need three weighings despite the abstract
+nine-path capacity of two ternary questions. Either possible first-pan size
+leaves a four-state branch, which cannot fit one further weighing. The planner
+rejects that depth before producing a complete three-weighing strategy.
+
+Text, JSON, and SVG contain the entire tree, including impossible branches and
+identified coin-and-weight leaves. Conditional plans preserve the recorded
+assumptions and count only future questions; a solved state needs zero. Existing
+single-question analysis and SVG cards keep their behavior. Exports remain
+exclusive and failures precede success output.
+
+Six new tests check all 84 hidden routes across supported coin counts and all
+321 first-observation cases on three to six coins. An independent full-mass,
+combination-based feasibility search verifies minimum depth for all 308 valid
+cases; the other 13 are contradictions. Checks also cover physical partitions,
+strict narrowing, ballast, counting bounds, all tree nodes and SVG rows,
+immutable/authenticated receipts, real CLI JSON/text/SVGs, and refused overwrites.
+Rendered and inspected full nine-coin, conditional, and solved diagrams. All 394
+Node tests pass; the vetted build remains 116 assets. No dependencies, generated
+diagrams, or new browser assets enter Git or Pages.
