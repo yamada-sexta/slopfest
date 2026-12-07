@@ -1381,3 +1381,32 @@ immutable/authenticated receipts, real CLI JSON/text/SVGs, and refused overwrite
 Rendered and inspected full nine-coin, conditional, and solved diagrams. All 394
 Node tests pass; the vetted build remains 116 assets. No dependencies, generated
 diagrams, or new browser assets enter Git or Pages.
+
+## 2026-12-06 — Many ways to say the same word
+
+Manyfold is a new terminal ambiguous-grammar lab. A rule emits either one
+lowercase terminal or two uppercase nonterminals. The finite span chart counts
+all derivations exactly, including ambiguity between differently labeled trees.
+Unary and empty rules are excluded, so recursive grammars still have finite
+forests for a bounded word. Comments, alternate starts, repeated-head lines,
+source-order alternatives, and explicit undefined-symbol errors are supported.
+
+Choose a derivation by its zero-based decimal index. The engine skips entire
+alternative/split blocks using BigInt counts, then uses quotient and remainder
+to choose subtrees without enumerating the forest. The default grammar gives
+42 trees for six letters and 680425371729975800390 for forty. Counts and ranks
+remain exact decimal strings in JSON. Text prints bracket trees and optional
+span counts; SVG shows every node and leaf of the selected derivation. Empty
+forests exit two without an export; invalid ranks and failed exclusive writes
+exit one before printing a success receipt.
+
+Seven tests compare every chart cell and every selected tree on 508 small
+fixture words with a separate literal forest enumerator. A binomial-formula
+oracle checks the recursive single-letter grammar through length forty,
+including huge ranks and both extreme combs. Further checks cover grammar and
+word limits, source ordering, comments, alternate starts, unproductive recursion,
+provenance, deep freezing, exact leaf coordinates, actual CLI files/JSON/text,
+and refused overwrite and empty-forest exports. Rendered and inspected
+six-letter, forty-letter, and single-leaf diagrams. All 401 Node tests pass;
+the vetted build remains 116 assets. No dependencies, browser assets, scratch
+grammars, or generated diagrams are added to Git or Pages.

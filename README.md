@@ -14,7 +14,8 @@ two-row tapestry, the wagon-shunting puzzle, the paper-folding model, the dice
 forge, the billiards tracer, the domino index, the combinator reducer, the
 synchronizing machine lab, the branch-cutting game, the coin-pattern races,
 the perfect-shuffle deck lab, the queue language, the pouring lab,
-the balance-scale lab, the local server, and the release builder.
+the balance-scale lab, the ambiguous-grammar forest, the local server, and the
+release builder.
 You can also use
 `python3 -m http.server 4173 --bind 127.0.0.1`.
 
@@ -48,6 +49,7 @@ You can also use
 | [Tailspin](tailspin/) | A tiny queue language: read a letter, cut a prefix, append a rule. Trace one seed or census every short starting word, group shared loops, and save SVG strips and atlases. |
 | [Decant](decant/) | A browser pouring table and CLI. Try custom splits, undo pours, ask for hints under either objective, inspect reachable fills, and save remaining routes as SVGs. |
 | [Telltale](telltale/) | One coin is heavy or light. Record scale observations, choose the best next weighing or an exact minimum worst-case plan, and save question cards or complete strategy trees as SVGs. |
+| [Manyfold](manyfold/) | One word, many parse trees. Count an ambiguous grammar’s derivations exactly, inspect every span, choose an enormous tree index, and save the selected tree as SVG. |
 | [CUDA name game](cuda-name-game/) | A 20-variant CUDA naming/flag investigation on Ampere and Turing, with FP32 tasks and FP16/BF16/INT8/INT4 GEMMs. Repeated timings, correctness oracles, and a reproducible PTXAS disassembly/debugger proof of the name check. |
 
 ## A living playground
