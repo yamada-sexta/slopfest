@@ -1410,3 +1410,31 @@ and refused overwrite and empty-forest exports. Rendered and inspected
 six-letter, forty-letter, and single-leaf diagrams. All 401 Node tests pass;
 the vetted build remains 116 assets. No dependencies, browser assets, scratch
 grammars, or generated diagrams are added to Git or Pages.
+
+## 2026-12-08 — What every tree knows
+
+Manyfold gains a whole-forest census with `--profile`. An exact outside pass
+combines context counts with the existing inside chart to count complete trees
+containing each labeled span. Reduced fractions show each span's share; forced
+spans occur in every derivation, even when their subtrees differ. The census
+also counts each production's uses and exact average per tree. Rule averages
+may exceed one. Unreachable inside cells contribute nothing, unused rules have
+zero mean, and empty forests have undefined averages rather than invented zeros.
+
+Text and JSON retain every participating span and every production. The SVG
+marks spans over word positions, highlights forced nodes, and provides exact
+fractions in tooltips alongside approximate frequency shades and percentages.
+It keeps up to 64 rows, with an explicit gap between retained first and last
+rows when needed; summary counts still cover the whole forest. Profile mode
+replaces explicit tree selection and preserves exclusive export/error handling.
+Existing selected-tree mode remains available.
+
+Seven new tests compare span frequencies and production means on 508 small
+fixture words with independent walks of every materialized tree. They verify
+forced labels versus unique subtrees, unused rules, alternate starts,
+forty-letter BigInt occurrence conservation, empty forests, authenticated and
+frozen receipts, SVG geometry and omission gaps, actual CLI text/JSON/exports,
+and refusal to overwrite. Rendered and inspected four-letter, forty-letter,
+and two-label ambiguous maps. All 408 Node tests pass; the vetted build remains
+116 assets. No dependencies, browser assets, scratch grammars, QA logs, or
+generated diagrams enter Git or Pages.

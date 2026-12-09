@@ -79,3 +79,57 @@ export function toSVG(receipt){
   });
   return svg+`<text x="24" y="${height-18}" font-size="11" fill="#b7c5c7">Every leaf shown / alternatives, split, left tree, right tree</text></g></svg>`;
 }
+
+const profiles=new WeakSet();
+const ratio=(numerator,denominator)=>{
+  let a=numerator,b=denominator;while(b){[a,b]=[b,a%b];}
+  return `${numerator/a}/${denominator/a}`;
+};
+export function profile(receipt){
+  if(!charts.has(receipt))throw new TypeError('Use a receipt from analyze.');
+  const {program,chart}=charts.get(receipt),total=BigInt(receipt.count),outside=new Map(),uses=program.rules.map(()=>0n);
+  if(total)outside.set(key(program.start,0,receipt.word.length),1n);
+  const add=(id,count)=>{if(count)outside.set(id,(outside.get(id)??0n)+count);};
+  // Descending spans send exact context counts to shorter children. Multiplying
+  // a child's inside count by its outside count counts complete trees using it.
+  for(let length=receipt.word.length;length>=1;length--)for(let from=0;from+length<=receipt.word.length;from++){
+    const to=from+length;
+    program.rules.forEach(({head,body},i)=>{
+      const context=outside.get(key(head,from,to))??0n;if(!context)return;
+      if(length===1&&body===receipt.word[from]){uses[i]+=context;return;}
+      if(body.length!==2)return;
+      for(let split=from+1;split<to;split++){
+        const leftId=key(body[0],from,split),rightId=key(body[1],split,to),left=chart.get(leftId)??0n,right=chart.get(rightId)??0n;
+        if(!left||!right)continue;
+        uses[i]+=context*left*right;add(leftId,context*right);add(rightId,context*left);
+      }
+    });
+  }
+  const nodes=receipt.cells.flatMap(cell=>{
+    const trees=BigInt(cell.count)*(outside.get(key(cell.symbol,cell.from,cell.to))??0n);
+    return trees?[{symbol:cell.symbol,from:cell.from,to:cell.to,trees:String(trees),share:ratio(trees,total),forced:trees===total}]:[];
+  });
+  const productions=program.rules.map((rule,i)=>({...rule,uses:String(uses[i]),mean:total?ratio(uses[i],total):null}));
+  const result=freeze({start:receipt.start,word:receipt.word,count:receipt.count,nodes,productions});profiles.add(result);return result;
+}
+export function profileToSVG(receipt,{maxRows=64}={}){
+  if(!profiles.has(receipt))throw new TypeError('Use a receipt from profile.');
+  if(!Number.isInteger(maxRows)||maxRows<2||maxRows>128)throw new RangeError('Choose 2–128 diagram rows.');
+  if(receipt.count==='0')throw new RangeError('There is no forest to draw.');
+  const total=BigInt(receipt.count),nodes=receipt.nodes;
+  const first=Math.ceil(maxRows/2),last=Math.floor(maxRows/2);
+  const rows=nodes.length>maxRows?[...nodes.slice(0,first),null,...nodes.slice(-last)]:nodes;
+  const width=920,height=244+rows.length*28,axis=154,unit=562/receipt.word.length;
+  const forced=nodes.filter(node=>node.forced).length;
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Manyfold span frequencies across all derivations"><rect width="${width}" height="${height}" fill="#1d2430"/><g font-family="monospace" fill="#eee4d0"><text x="24" y="28" font-size="18">MANYFOLD / WHAT EVERY TREE KNOWS</text><text x="24" y="51" font-size="12">Derivations: ${receipt.count}</text><text x="24" y="74" font-size="12">${nodes.length} participating labeled spans / ${forced} forced</text><text x="24" y="99" font-size="11">Bars mark spans. Shade and ≈% show frequency. Gold = forced.</text><text x="24" y="120" font-size="11">Hover for exact counts and fractions; text and JSON keep the full census.</text><text x="24" y="155" font-size="12">Symbol [from,to)</text><text x="740" y="155" font-size="12">Share of trees</text>`;
+  [...receipt.word].forEach((letter,i)=>{svg+=`<text x="${axis+(i+.5)*unit}" y="153" text-anchor="middle" font-size="12">${letter}</text><text x="${axis+(i+.5)*unit}" y="173" text-anchor="middle" font-size="10" fill="#b7c5c7">${i}</text>`;});
+  rows.forEach((node,i)=>{
+    const y=190+i*28;
+    if(!node){svg+=`<text x="24" y="${y+14}" font-size="12" fill="#efb77e">… ${nodes.length-maxRows} labeled spans omitted …</text>`;return;}
+    const count=BigInt(node.trees),percent=count*10000n/total;
+    const frequency=node.forced?'100% / forced':percent===0n?'&lt;0.01%':`≈${percent/100n}.${String(percent%100n).padStart(2,'0')}%`;
+    const opacity=node.forced?1:.25+Number(count*1000n/total)/1000*.75;
+    svg+=`<g data-span="${node.symbol}:${node.from}:${node.to}"><title>${node.trees} of ${receipt.count} trees; exact share ${node.share}</title><text x="24" y="${y+14}" font-size="12">${node.symbol} [${node.from},${node.to})</text><rect x="${axis+node.from*unit}" y="${y}" width="${(node.to-node.from)*unit}" height="20" rx="3" fill="${node.forced?'#efb77e':'#92c6ba'}" opacity="${opacity}"/><text x="740" y="${y+14}" font-size="12">${frequency}</text></g>`;
+  });
+  return svg+`<text x="24" y="${height-24}" font-size="11" fill="#b7c5c7">Summary covers the whole forest. A production's average uses may exceed one.</text></g></svg>`;
+}

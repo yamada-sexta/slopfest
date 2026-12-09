@@ -102,6 +102,49 @@ empty, a syntactically valid index is ignored because no tree can be selected.
 `--chart` prints every nonzero span count. JSON always includes that complete
 chart, with or without the text flag.
 
+## What the whole forest agrees on
+
+```sh
+node manyfold/cli.mjs --word aaaa --profile
+node manyfold/cli.mjs --word aaaaaa --profile --json
+node manyfold/cli.mjs --word aaaaaa --profile --svg .local/forest.svg
+```
+
+Create `.local` first when exporting there. `--profile` replaces `--tree` and
+counts every complete derivation equally. Each row identifies a nonterminal
+and span, the number of complete trees containing that node, its exact share
+as a reduced fraction, and whether it is **forced**: present in every tree.
+A forced labeled span can still have several possible subtrees. The census
+sums over the whole forest; it does not use the currently selected tree.
+
+For `aaaa` under the default grammar, there are five trees. The root and four
+single-letter leaves are forced. Each two-letter span appears in two trees,
+so its share is `2/5`. With `S -> AB | BA`, `A -> a`, `B -> a`, the word `aa`
+has two trees and only the root is a forced **labeled** span: each leaf can
+have label A or B.
+
+The production table counts uses across all complete trees and gives the
+average uses per tree as a reduced fraction. It is a count, not a probability:
+`S -> SS` has average `3/1` uses in the four-letter example, and `S -> a` has
+`4/1`. Unused rules get `0/1`. An empty forest has no participating nodes;
+rule averages are null in JSON, because there is no tree to average over.
+It still exits two and writes no SVG.
+
+The engine reuses its inside chart and sends context counts from longer spans
+to shorter spans. A node's inside count times its outside context count is the
+number of complete trees containing it. Rules and spans that cannot participate
+in a complete start-symbol derivation have zero uses, even if their inside
+counts are nonzero. `--chart` may be combined with `--profile` to print that
+original inside chart after the census.
+
+A census SVG draws bars over word positions, with gold marking forced nodes.
+Shade and displayed percentages are approximate; hovering a bar shows exact
+counts and fractions. The SVG displays at most 64 nodes, keeping the first 32
+and last 32 in chart order with an explicit omission gap. Its totals describe
+the full census. Text and JSON retain every participating node and every rule.
+Large censuses make tall drawings. Export protection and error handling work
+as they do for selected-tree SVGs.
+
 ## Engine and verification
 
 `compile(source, {start: 'S'})` returns a frozen program. Call
@@ -117,6 +160,16 @@ selected receipt. Programs, analysis receipts, and trees must come from their
 respective engines; JSON copies are data, not authenticated receipts. Everything
 is deeply frozen, and grammar source is never evaluated as JavaScript.
 
+`profile(analysisReceipt)` returns a frozen `{start, word, count, nodes,
+productions}`. Nodes have `symbol`, `from`, `to`, `trees`, exact `share`, and
+`forced`. They retain chart order, excluding spans with no complete-tree use.
+Productions retain source order and have `head`, `body`, `uses`, and `mean`.
+All counts and fractions are strings; an empty-forest `mean` is null.
+`profileToSVG(profileReceipt, {maxRows: 64})` accepts original profile receipts
+and row limits 2–128, splitting any retained rows between the start and end
+with an explicit gap. It rejects empty forests. CLI profile JSON has `analysis`
+and `profile` fields; ordinary JSON keeps `analysis` and `selected`.
+
 ```sh
 node --test manyfold/test/*.test.mjs
 npm test
@@ -130,6 +183,13 @@ extreme tree shapes. Tests also cover source order, alternate starts, comments,
 unproductive recursion, limits and errors, provenance and freezing, SVG node
 counts and leaf coordinates, actual CLI files/JSON/text, empty forests, and
 exclusive export failures.
+
+Seven further tests compare span frequencies and production means on 508 small
+fixture words with walks of every actual tree. Checks cover forced spans versus
+unique subtrees, unreachable inside cells, unused rules, alternate starts,
+forty-letter exact counts and occurrence conservation, empty forests, frozen
+receipts, exact SVG geometry and omission gaps, real CLI census exports, and
+preservation of selected-tree behavior.
 
 This terminal project adds no dependencies or browser assets. Its source,
 tests, grammar drafts, and generated diagrams stay outside the Pages bundle.
