@@ -1,11 +1,45 @@
 # Manyfold
 
-One word, many trees. Manyfold is a small ambiguous-grammar lab: count every
-way a word can be derived, inspect the span chart, and select a tree by its
-exact index without enumerating the forest. It runs locally with Node.js 20
-or newer and no packages.
+One word, many trees. A browser workbench and CLI for ambiguous grammars:
+count every way a word can be derived, inspect the span chart, and select a
+tree by its exact index without enumerating the forest.
 
-From the repository root:
+## In the browser
+
+Run `npm start` from the repository root with Node.js 20 or newer, then open
+**http://localhost:4173/manyfold/**. The published gallery also links to Manyfold.
+It needs no accounts, packages, or external services.
+
+The opening grammar, `S -> SS | a`, parses `aaaaaa` in 42 ways. **First**,
+**Previous**, **Next**, and **Last** navigate the exact tree indices. Type a
+nonnegative decimal index and press **Choose tree**, or Enter. Indices start at
+zero and remain exact even beyond the safe range of a JavaScript Number. Try
+**Forty letters** and **Last** to select index `680425371729975800389`.
+
+**The whole forest** switches to the span census. Gold marks labeled spans
+that appear in every tree. Open **Exact span frequencies** or **Production
+uses** for complete tables with exact fractions; the diagram keeps up to 64
+rows and labels any omitted gap. **One tree** returns to the selected tree
+without changing its index. Both modes have SVG and JSON downloads.
+
+Edit the grammar, start symbol, and word, then press **Analyze word**. Drafts
+stay editable while the last loaded result remains visible. Invalid grammar
+or index input preserves that result. Drawing modes, navigation, and downloads
+refer to the loaded forest; a typed index takes effect only when chosen. A
+successful analysis selects index zero and retains the drawing mode. Presets
+replace the form and loaded result. **Two explanations** demonstrates competing
+nonterminal labels; **No parse** demonstrates a valid grammar with zero trees.
+
+With zero trees, index controls and SVG downloads are disabled; JSON still
+contains the complete analysis. Empty words and unproductive recursive grammars
+have this same state. **Inside span counts** can show partial parses even when
+no complete parse exists. Scroll inside large drawings or tables to inspect
+them. Buttons and forms work with keyboard focus and Enter. Everything stays
+in the tab; reloading restores the opening example.
+
+## On the command line
+
+Use Node.js 20 or newer, without dependencies, from the repository root:
 
 ```sh
 node manyfold/cli.mjs
@@ -191,5 +225,12 @@ forty-letter exact counts and occurrence conservation, empty forests, frozen
 receipts, exact SVG geometry and omission gaps, real CLI census exports, and
 preservation of selected-tree behavior.
 
-This terminal project adds no dependencies or browser assets. Its source,
-tests, grammar drafts, and generated diagrams stay outside the Pages bundle.
+For a browser smoke check, select the last opening tree, step back, and return
+to the first. Choose index 21, switch to the census and back, then try the
+forty-letter preset with its enormous last index. Test custom starts, invalid
+grammar/index drafts, all presets, empty words, and both JSON/SVG downloads.
+Verify wide and narrow layouts when a browser preview is available.
+
+The Pages manifest includes only the HTML, CSS, app, and shared grammar engine.
+The CLI, tests, grammar drafts, and generated diagrams stay outside the bundle.
+No dependencies are added.

@@ -115,6 +115,10 @@
     "decant/index.html",
     "decant/style.css",
     "decant/app.mjs",
-    "decant/core.mjs"
+    "decant/core.mjs",
+    "manyfold/index.html",
+    "manyfold/style.css",
+    "manyfold/app.mjs",
+    "manyfold/core.mjs"
   ]
 }

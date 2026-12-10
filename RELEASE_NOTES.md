@@ -1,23 +1,28 @@
-# Slopfest 0.9.0 — Pass the deck, keep the water
+# Slopfest 0.10.0 — A forest inside a word
 
-Twenty-three browser experiments now live in the cabinet. This checkpoint brings
-Riffraff to the browser and adds two terminal labs for queues and pouring.
+Twenty-five browser experiments now live in the cabinet. This checkpoint brings
+Manyfold and Decant to the browser and adds exact terminal investigations of
+balance scales, parse forests, and avalanches.
 
-- **Riffraff** is now a browser shuffle table. Interleave by hand, tap a card to
-  follow it, undo a shuffle, replay a word, or find a shortest single-card or
-  two-card reveal. Every even deck size from 2 to 64 is supported. Shared links
-  reopen the applied word and reveal goals, with validated fragments and a manual
-  copy fallback. SVG traces, cycle periods, and the CLI remain available.
-- **Tailspin**, in the source archive, runs a tiny queue language: read a letter,
-  remove a prefix, append its rule. Exact repeated queues prove cycles; bounded
-  runs keep unresolved behavior separate. A seed census groups starting words
-  that enter the same loop, regardless of entry phase. Text, JSON, and SVG output
-  are included. Run `node tailspin/cli.mjs --help`.
-- **Decant**, in the source archive, finds shortest full-pour routes among three
-  jugs without adding or losing water. Request an exact split, choose a custom
-  starting distribution, inspect the complete reachable atlas, or save a pouring
-  diagram. Impossible splits produce an exhaustive unreachable result. Run
-  `node decant/cli.mjs --help`.
+- **Manyfold** is a browser grammar workbench. Edit a grammar and word, count every
+  derivation, navigate exact tree indices, or census the entire forest. Forced
+  spans, production uses, inside counts, bracket trees, and SVG/JSON downloads
+  share the CLI engine. Counts and indices stay exact beyond JavaScript's safe
+  integer range. Draft errors preserve the loaded forest. Run
+  `node manyfold/cli.mjs --help` from the source archive for the CLI.
+- **Decant** is a browser pouring table with undo, reset, four presets, custom
+  starting fills and goals, one-step hints, and remaining-route SVGs. Compare
+  fewest pours with least transferred water. Its exact solver distinguishes
+  impossible goals and preserves all played moves while displaying the latest
+  20. The CLI can print both objective routes together.
+- **Telltale**, in the source archive, tracks one heavy or light coin from scale
+  observations. Ask for the best next weighing or a complete adaptive strategy
+  with minimum worst-case remaining depth. Text, JSON, question cards, and full
+  SVG strategy trees are included. Run `node telltale/cli.mjs --help`.
+- **Crumble's terminal ledger**, in the source archive, accepts custom beds and
+  ordered grain drops. Each avalanche settles before the next; its ledger counts
+  topplings, affected cells, escape, and remaining grains. The final combined
+  input is checked under FIFO and LIFO schedules. Run `node crumble/cli.mjs --help`.
 
 Extract `slopfest-site.zip` and serve its contents over HTTP:
 
@@ -25,21 +30,18 @@ Extract `slopfest-site.zip` and serve its contents over HTTP:
 python3 -m http.server --bind 127.0.0.1
 ```
 
-Open the address printed by the server and choose an experiment from the
-gallery. Relative URLs support local serving and project hosting. The ZIP
-contains only 112 explicitly approved browser assets. Use the source archive
-for project instructions, tests, and terminal tools, which require Node.js
-20 or newer. The CUDA experiment lists its separate hardware requirements.
+Open the server's printed address and choose an experiment. Relative URLs support
+local serving and GitHub Pages project paths. The ZIP contains only 120 approved
+browser assets. The source archive contains instructions, tests, and terminal
+projects, which require Node.js 20 or newer. The CUDA experiment lists its separate
+hardware requirements. No dependencies were added for these experiments.
 
-All 369 Node tests pass. Decant checks 19,683 goal queries and complete graphs
-for 19,683 starting distributions against a physical unit-by-unit model.
-Tailspin checks 4,557 small program/seed/deletion cases and 1,984 seeds across
-80 independently analyzed finite queue graphs. Riffraff link tests round-trip
-45,760 single-card goals and 3,136 paired goals, including impossible reveals.
+All 408 Node tests pass. Independent physical, exhaustive-tree, and combination
+oracles check the pouring, scale, sandpile, and grammar algorithms. Programmatic
+DOM checks exercise the new browser controls, huge exact indices, native and
+semantic validation, preserved drafts, empty and impossible results, and exact
+SVG/JSON download bytes. Exported diagrams were rendered and inspected.
 
-Programmatic DOM checks cover Riffraff's deck sizes, single and paired routing,
-undo, replay, focus, limits, invalid drafts, exact SVG downloads, shared-table
-startup and fragment changes, and denied or missing clipboard access. Exported
-SVGs were rendered and inspected. Browser preview remains unavailable: rendered
-page layouts for Riffraff, Turnleaf, and Twigfall, and native clipboard
-integration, have not been verified in a real browser.
+Browser preview is unavailable. Rendered layouts and responsive behavior for
+Manyfold and Decant remain unverified, alongside the previously documented
+Riffraff, Turnleaf, and Twigfall layout gaps and native clipboard integration.

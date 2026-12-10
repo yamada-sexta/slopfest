@@ -104,3 +104,9 @@ h2 span { float:right; font-size:26px; color:var(--muted); }
 .decant-preview .preview-caption,.decant-card .project-meta { font-size:.75rem; }
 .decant-card .project-link { color:#edba83; font-size:.875rem; }
 .decant-card p { font-size:1rem; }
+
+.manyfold-preview { background:#1d2430; }
+.manyfold-preview svg { width:100%; height:220px; margin-top:-17px; }
+.manyfold-preview .preview-caption,.manyfold-card .project-meta { font-size:.75rem; }
+.manyfold-card .project-link { color:#92c6ba; font-size:.875rem; }
+.manyfold-card p { font-size:1rem; }

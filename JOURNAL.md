@@ -1438,3 +1438,33 @@ and refusal to overwrite. Rendered and inspected four-letter, forty-letter,
 and two-label ambiguous maps. All 408 Node tests pass; the vetted build remains
 116 assets. No dependencies, browser assets, scratch grammars, QA logs, or
 generated diagrams enter Git or Pages.
+
+## 2026-12-09 — Open the forest
+
+Manyfold joins the browser gallery. Edit a grammar, start symbol, and word;
+apply the draft; then navigate exact tree indices or switch to the whole-forest
+census. Four presets include a competing-label grammar, the forty-letter forest,
+and a no-parse example. First/previous/next/last and typed indices retain exact
+BigInt values. Invalid drafts leave the loaded forest intact. Empty forests
+clear the drawing and disable tree/SVG controls while keeping JSON available.
+
+Both views share the unchanged CLI engine and serializers. Full frequency and
+production tables, bracket trees, and inside counts complement the drawings.
+Mode switches retain selection and unapplied drafts; a new valid analysis starts
+at index zero. SVG and JSON downloads describe the loaded result. The gallery
+now lists 25 browser experiments, and four newly allowlisted assets bring the
+vetted bundle to 120 files.
+
+Programmatic DOM checks exercise all 197 tree selections for all-a words through
+length seven, enormous indices and navigation, both views, every preset, custom
+starts, native/semantic invalid drafts, empty and unproductive forests, singleton
+controls, exact tables, and actual SVG/JSON Blob bytes. Local HTTP checks verify
+all four assets and MIME types. Rendered and inspected downloaded census and
+forty-letter tree diagrams. Browser preview is unavailable; rendered page layout
+and responsive behavior remain unverified. All 408 Node tests pass.
+
+The 0.10.0 milestone records Manyfold and Decant's browser work, Telltale's exact
+scale strategies, and Crumble's terminal ledger. Package version and release
+notes describe the vetted browser bundle, source-only CLIs, run instructions,
+and known preview gaps. No dependencies were added; QA scratch files and
+generated diagrams remain outside Git, Pages, and release assets.

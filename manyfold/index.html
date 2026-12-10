@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manyfold — One word, many trees</title><meta name="description" content="An ambiguous-grammar workbench. Count every parse tree, choose an exact index, and see what the whole forest agrees on."><link rel="stylesheet" href="../shared.css"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="../"><span>✳</span>SLOPFEST</a><span class="mono">ONE WORD. MANY WAYS.</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">A forest inside a word</p><h1>Manyfold</h1></div><p>One little grammar can hide a forest of trees.<br>Count them all. Pick one by number.<br>Find the pieces every tree agrees on.</p></section>
+<div class="workbench">
+<aside class="panel editor" aria-labelledby="editor-title">
+<h2 id="editor-title">Plant a grammar</h2>
+<div class="presets" aria-label="Examples"><button type="button" data-preset="brackets">All the brackets</button><button type="button" data-preset="fork">Two explanations</button><button type="button" data-preset="forty">Forty letters</button><button type="button" data-preset="none">No parse</button></div>
+<form id="grammar-form">
+<label for="source">Grammar</label><textarea id="source" rows="7" maxlength="4096" spellcheck="false" required>S -> SS | a</textarea>
+<div class="fields"><div><label for="start">Start symbol</label><input id="start" type="text" value="S" maxlength="1" pattern="[A-Z]" required spellcheck="false"></div><div><label for="word">Word</label><input id="word" type="text" value="aaaaaa" maxlength="40" pattern="[a-z]*" spellcheck="false"></div></div>
+<button type="submit" class="primary apply">Analyze word</button><p id="config-error" class="error" role="alert"></p>
+</form>
+<p class="caption">Edits are drafts until you analyze. Presets replace the loaded grammar and word. Nothing is saved when you reload.</p>
+<details><summary>The whole language</summary><p>One uppercase symbol on the left. Two uppercase symbols or one lowercase letter on the right. Separate alternatives with <code>|</code>; <code>#</code> starts a comment.</p><pre>S -> AB | BA
+A -> a
+B -> a</pre><p>Every uppercase symbol needs a rule. No unary or empty rules. Up to 128 alternatives, 4,096 source characters, and 40 word letters. An empty word is allowed and has no parse.</p></details>
+</aside>
+<section class="panel result" aria-labelledby="result-title">
+<div class="result-head"><div><p class="eyebrow" id="result-title">The loaded forest</p><strong id="count" class="count mono"></strong><span id="count-label"></span></div><div class="loaded"><span id="loaded-start" class="mono"></span><p>Word <code id="loaded-word"></code></p></div></div>
+<p id="status" role="status"></p>
+<div class="views" role="group" aria-label="Drawing mode"><button id="view-tree" type="button" aria-pressed="true">One tree</button><button id="view-profile" type="button" aria-pressed="false">The whole forest</button></div>
+<section id="tree-controls" aria-label="Choose a tree">
+<form id="index-form"><label for="tree-index">Exact index, starting at zero</label><div class="index-row"><input id="tree-index" type="text" value="0" inputmode="numeric" pattern="0|[1-9][0-9]*" maxlength="512" required spellcheck="false"><button id="choose" type="submit">Choose tree</button></div><p id="index-error" class="error" role="alert"></p></form>
+<div class="actions"><button id="first" type="button">First</button><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button><button id="last" type="button">Last</button></div><p id="index-current" class="caption mono"></p>
+</section>
+<p id="view-note" class="caption"></p><p id="empty" hidden>No derivation exists for this loaded word. Try another word or grammar; the inside chart below may still contain partial parses.</p>
+<div id="drawing" class="drawing" tabindex="0" role="region" aria-label="Grammar drawing"></div>
+<div class="actions"><button id="save-svg" type="button">Save tree SVG</button><button id="save-json" type="button">Save JSON</button></div>
+<details id="tree-details"><summary>The selected tree in brackets</summary><pre id="tree-text"></pre></details>
+<section id="census-details" hidden>
+<details><summary>Exact span frequencies</summary><p class="caption">Each row counts complete trees containing that labeled span. Forced means present in every tree; its subtree can still vary.</p><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Labeled span</th><th scope="col">Trees</th><th scope="col">Exact share</th><th scope="col">Forced</th></tr></thead><tbody id="nodes"></tbody></table></div></details>
+<details><summary>Production uses</summary><p class="caption">Average uses per tree can exceed one. An empty forest has no average.</p><div class="table-scroll" tabindex="0"><table><thead><tr><th scope="col">Production</th><th scope="col">Total uses</th><th scope="col">Average per tree</th></tr></thead><tbody id="productions"></tbody></table></div></details>
+</section>
+<details><summary>Inside span counts</summary><p class="caption">Counts for each partial parse. These may include spans that appear in no complete tree. Offsets start at zero; the end is excluded.</p><pre id="chart"></pre></details>
+</section>
+</div>
+<noscript><p>This workbench needs JavaScript. The source checkout also includes a Node.js CLI.</p></noscript>
+</main>
+<footer><span>EVERY WAY TO SAY THE SAME THING.</span><a href="../">BACK TO THE CABINET</a></footer>
+<script type="module" src="app.mjs"></script></body></html>
