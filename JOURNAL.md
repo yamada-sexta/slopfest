@@ -1468,3 +1468,34 @@ scale strategies, and Crumble's terminal ledger. Package version and release
 notes describe the vetted browser bundle, source-only CLIs, run instructions,
 and known preview gaps. No dependencies were added; QA scratch files and
 generated diagrams remain outside Git, Pages, and release assets.
+
+## 2026-12-19 — Same ranks, different offers
+
+Favor is a new terminal pairing lab for two equal groups of one to seven
+participants. Strict complete preference lists drive deterministic proposals
+from either side. Receivers retain their best offer, displaced proposers try
+again, and every event records acceptance, rejection, displacement, and an
+unambiguous left-to-right pairing snapshot. Both proposal runs are retained.
+
+A separate exhaustive census checks every complete pairing for blocking duos.
+It records all stable outcomes, per-pair occurrence counts, and pairs present
+in every stable outcome. The four-person carousel has four stable results:
+left proposers get one endpoint and right proposers the opposite. Every
+proposer gets a first choice there while the receivers get their last.
+
+Text traces, full JSON, custom preference files, and an exclusive SVG partner
+map make the experiment usable locally. The map includes every cell, both
+proposing-side endpoints, preference ranks, stable occurrence counts, and
+unavoidable pairs. No participant names, external services, or dependencies
+are needed.
+
+Eight tests check all 46,672 strict profiles of sizes two and three, plus 32
+larger profiles through seven, against independent assignment enumeration and
+blocking-pair checks. They replay each offer, verify proposer-best and
+receiver-worst stable ranks, matrix conservation and forced pairs, validation,
+ownership, SVG coverage, actual CLI output, and refused overwrites. Exhaustive
+test batches yield so the parallel test runner can make progress without
+reducing coverage. Rendered and inspected carousel, displacement-cascade, and
+seven-person maps. All 416 Node tests pass with no cancellations; the vetted
+static build remains 120 assets. Scratch ranks, logs, and rendered diagrams
+stay outside Git and Pages. This terminal increment adds no browser assets.
