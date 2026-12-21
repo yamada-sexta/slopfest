@@ -1499,3 +1499,32 @@ reducing coverage. Rendered and inspected carousel, displacement-cascade, and
 seven-person maps. All 416 Node tests pass with no cancellations; the vetted
 static build remains 120 assets. Scratch ranks, logs, and rendered diagrams
 stay outside Git and Pages. This terminal increment adds no browser assets.
+
+## 2026-12-20 — Exchanging partners
+
+Favor gains `--repair`: supply any complete left-to-right assignment, inspect
+its blocking duos, and find the fewest partner exchanges to reach stability.
+One action exchanges the right partners of two left IDs. Breadth-first search
+finishes the first stable layer, retaining every equally near destination.
+The chosen shortest route uses the lexicographically earliest exchange word;
+nearest outcomes themselves sort by matching vector. Already-stable inputs
+produce one frame and zero exchanges.
+
+Each route frame records the full matching, applied exchange, and every
+blocking duo. Text, JSON, and a standalone SVG support custom profiles and
+show the entire route when requested. Existing proposal traces and partner
+maps retain their default behavior. Repair is explicit arbitrary reassignment,
+not a claim of voluntary improvement: the six-exchange example temporarily
+increases blocking duos before reaching its stable endpoint. SVG routes show
+all frames and blocking duos without omission; exports remain exclusive.
+
+Seven new tests verify all 1,836 starting pairings across 60 profiles through
+size five, 64 larger starts through seven, and a complete 5,040-state search.
+Independent relative-permutation cycle counts certify minimum distances,
+every nearest outcome, and each action in the shortest-word tie rule. Checks
+also cover blocking-duo definitions, zero-distance cases, immutable owned
+receipts, provenance, full SVG coverage, actual CLI JSON/text/exports, and
+protected failure paths. Rendered and inspected zero-, one-, and six-exchange
+diagrams. All 423 Node tests pass; the vetted build remains 120 browser assets.
+No dependencies or browser assets were added. Scratch profiles, test logs,
+and rendered diagrams remain outside Git and Pages.

@@ -56,3 +56,58 @@ export function toSVG(receipt){
   const note=forced.length?'In every stable outcome: '+forced.map(pair=>`L${pair.left}–R${pair.right}`).join(', '):'No pair occurs in every stable outcome.';
   return svg+`<text x="24" y="${height-24}" font-size="11" fill="#b6cacb">${note}</text></g></svg>`;
 }
+
+const repairs=new WeakSet();
+export function repair(receipt,pairing){
+  if(!receipts.has(receipt))throw new TypeError('Use a receipt from analyze.');
+  const {n,left,right,stable}=receipt;
+  if(!Array.isArray(pairing)||pairing.length!==n)throw new RangeError('Supply one right ID for every left participant.');
+  const initial=Array.from(pairing);
+  if(initial.some(id=>!Number.isInteger(id)||id<1||id>n)||new Set(initial).size!==n)throw new RangeError(`Pairing must use every right ID from 1 to ${n} exactly once.`);
+  const encode=matching=>matching.join(','),goals=new Set(stable.map(encode));
+  const nodes=[{matching:initial,depth:0,parent:null,swap:null}],seen=new Set([encode(initial)]),nearest=[];
+  let best=goals.has(encode(initial))?0:Infinity,goalIndex=best===0?0:null;
+  if(best===0)nearest.push(initial);
+  // Breadth first, with ordered exchanges. Complete the whole first goal layer
+  // to retain every nearest outcome; the first discovered goal has the earliest
+  // shortest exchange word. No state at the goal depth is expanded.
+  for(let head=0;head<nodes.length;head++){
+    const node=nodes[head];if(node.depth>=best)continue;
+    for(let a=0;a<n;a++)for(let b=a+1;b<n;b++){
+      const next=[...node.matching];[next[a],next[b]]=[next[b],next[a]];
+      const key=encode(next);if(seen.has(key))continue;
+      seen.add(key);const index=nodes.length,depth=node.depth+1;
+      nodes.push({matching:next,depth,parent:head,swap:[a+1,b+1]});
+      if(goals.has(key)){best=depth;nearest.push(next);if(goalIndex===null)goalIndex=index;}
+    }
+  }
+  if(goalIndex===null)throw new Error('No stable destination was found.');
+  function blocking(matching){
+    const result=[];
+    for(let i=0;i<n;i++)for(const id of left[i].slice(0,left[i].indexOf(matching[i]))){
+      const held=matching.indexOf(id)+1,ranking=right[id-1];
+      if(ranking.indexOf(i+1)<ranking.indexOf(held))result.push({left:i+1,right:id});
+    }
+    return result.sort((a,b)=>a.left-b.left||a.right-b.right);
+  }
+  const path=[];for(let at=goalIndex;at!==null;at=nodes[at].parent)path.push(nodes[at]);path.reverse();
+  const frames=path.map((node,step)=>({step,matching:node.matching,swap:node.swap,blocking:blocking(node.matching)}));
+  nearest.sort((a,b)=>encode(a).localeCompare(encode(b)));
+  const result=freeze({n,left,right,initial,minimumSwaps:best,visited:nodes.length,nearest,frames});repairs.add(result);return result;
+}
+export function repairToSVG(receipt){
+  if(!repairs.has(receipt))throw new TypeError('Use a receipt from repair.');
+  const cards=receipt.frames.map(frame=>({frame,height:108+20*Math.max(1,Math.ceil(frame.blocking.length/10))}));
+  const height=150+cards.reduce((sum,card)=>sum+card.height+12,0);
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="820" height="${height}" viewBox="0 0 820 ${height}" role="img" aria-label="Favor shortest partner-exchange route"><rect width="820" height="${height}" fill="#17282d"/><g font-family="monospace" fill="#eee6d3"><text x="24" y="28" font-size="18">FAVOR / EXCHANGING PARTNERS</text><text x="24" y="53" font-size="12">${receipt.minimumSwaps} partner exchange${receipt.minimumSwaps===1?'':'s'} / ${receipt.nearest.length} nearest stable outcome${receipt.nearest.length===1?'':'s'}</text><text x="24" y="76" font-size="11">Swaps are arbitrary reassignment; they need not make both sides happier.</text>`;
+  let y=96;
+  for(const {frame,height:cardHeight} of cards){
+    const action=frame.swap?`exchange partners of L${frame.swap[0]} and L${frame.swap[1]}`:'given pairing';
+    svg+=`<g data-step="${frame.step}"><rect x="24" y="${y}" width="772" height="${cardHeight}" rx="8" fill="#213b43" stroke="#405d65"/><text x="40" y="${y+25}" font-size="14">${frame.step} / ${action}</text><text x="40" y="${y+52}" font-size="16" fill="#8dd1c5">${frame.matching.map((id,i)=>`L${i+1}–R${id}`).join('  ')}</text><text x="40" y="${y+77}" font-size="12">Blocking duos: ${frame.blocking.length}</text>`;
+    const lines=[];for(let i=0;i<frame.blocking.length;i+=10)lines.push(frame.blocking.slice(i,i+10).map(pair=>`L${pair.left}–R${pair.right}`).join(', '));
+    if(!lines.length)lines.push('Stable: no duo mutually prefers each other to its assigned partners.');
+    lines.forEach((line,i)=>{svg+=`<text x="40" y="${y+99+i*20}" font-size="12" fill="${frame.blocking.length?'#efb77e':'#8dd1c5'}">${line}</text>`;});
+    svg+='</g>';y+=cardHeight+12;
+  }
+  return svg+`<text x="24" y="${height-22}" font-size="11" fill="#b6cacb">All steps and blocking duos shown. Tie: earliest shortest exchange word.</text></g></svg>`;
+}

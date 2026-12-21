@@ -3,6 +3,8 @@
 Same ranks, different offers. Favor is a small pairing lab: two equal groups
 rank each other, make offers, and settle into pairs. It traces proposals from
 either side and checks every complete pairing to find **all stable outcomes**.
+Start from any pairing to inspect blocking duos and find a shortest repair by
+exchanging assigned partners.
 Participants are simply L1, L2, … and R1, R2, … .
 
 Run with Node.js 20 or newer and no packages, from the repository root:
@@ -84,6 +86,48 @@ using that property to discard possible pairings. `--all` prints every stable
 pairing in lexicographic order of its L-to-R ID vector. At seven participants,
 the census checks all 5,040 complete pairings. All counts fit exact integers.
 
+## Exchange your way to stability
+
+```sh
+node favor/cli.mjs --repair 2,1,4,3 --trace
+node favor/cli.mjs --repair 2,1,4,3 --json
+node favor/cli.mjs --repair 2,1,4,3 --svg .local/repair.svg
+node favor/cli.mjs --preferences .local/ranks.json --repair 1,2,3 --trace
+```
+
+`--repair` supplies a complete L-to-R vector: its first ID is L1's assigned
+right partner, and so on. Use every right ID exactly once. The input can be
+unstable. For each reported frame, **blocking duos** are the left/right pairs
+who would both prefer each other to their currently assigned partners.
+
+One exchange swaps the right partners of any two left participants. The
+planner finds the **fewest such exchanges** to reach any stable outcome from
+the loaded preference profile. These are arbitrary reassignments: a swap may
+make someone worse off, or leave blocking duos until later steps. The path
+is not a sequence of voluntary mutually improving offers.
+
+The search retains **every equally near stable destination**, sorted by its
+L-to-R vector. To choose one route, exchanges are ordered `(L1,L2)`, `(L1,L3)`,
+and so on. Among shortest routes, the lexicographically earliest whole exchange
+sequence wins. The chosen destination need not be the first sorted nearest
+vector. Breadth-first search completes the first stable layer and does not
+expand beyond it. There are at most 5,040 pairings to visit.
+
+In the default `2,1,4,3` example, two stable outcomes are one exchange away:
+`2,3,4,1` and `4,1,2,3`. Exchanging the partners of L1 and L3 wins the route
+tie and reaches the latter. The given pairing's blocking duos are L2–R4 and
+L4–R2. If the starting pairing is already stable, the route has zero exchanges,
+one frame, and just that pairing as its nearest destination.
+
+The text summary prints the given and final frames; `--trace` prints every
+frame, assignment, and blocking duo. `--all` still adds the full stable census.
+`--repair` replaces explicit `--propose`, so those flags cannot be combined.
+Repair JSON has `analysis` and `repair` fields; ordinary JSON keeps its existing
+census and proposing-side fields. The analysis still includes both proposal
+runs. With `--repair`, SVG exports every route frame and every blocking duo,
+including zero- and six-exchange cases. No steps are omitted. Create `.local`
+first when exporting there; existing files are protected as before.
+
 ## Keep the partner map
 
 ```sh
@@ -119,9 +163,19 @@ arrays always map left IDs to right IDs. A run contains `proposing`, its final
 `pairCounts[i][j]` counts stable outcomes using Li+1 and Rj+1. Each row and column
 sums to the number of stable outcomes. `forced` lists `{left, right}` pairs
 present in every outcome. Results do not mutate or freeze caller inputs.
-SVG accepts an original analysis receipt. JSON always contains both complete
-runs and the entire census, plus a `proposing` field recording the CLI choice;
+SVG accepts an original analysis receipt. Ordinary JSON contains both complete
+runs and the entire census, plus a `proposing` field recording the CLI choice.
 `--trace` and `--all` are text-display options.
+
+`repair(analysisReceipt, pairing)` accepts an original analysis and a complete
+permutation of right IDs. Its frozen result contains `n`, `left`, `right`,
+`initial`, `minimumSwaps`, `visited`, sorted `nearest` stable outcomes, and
+`frames`. Each frame has `step`, `matching`, `swap` (two left IDs, or null at
+the start), and sorted `blocking` pairs with `left`/`right` IDs. The last frame
+is the chosen stable destination. `visited` counts distinct pairings discovered
+through the minimum-distance layer, including its unexpanded boundary; a
+zero-exchange search visits one. `repairToSVG(repairReceipt)` accepts an original
+route receipt. Caller pairing arrays are copied and remain mutable.
 
 ```sh
 node --test favor/test/*.test.mjs
@@ -135,6 +189,13 @@ two and three, varied larger profiles through seven, complete event-by-event
 proposal traces, proposer best/receiver worst ranks among stable outcomes,
 forced pairs and matrix conservation, validation and ownership, all SVG cells,
 actual CLI JSON/text/files, and protected export failures.
+
+Seven repair tests check all 1,836 starting pairings across 60 profiles through
+size five, 64 larger starts through size seven, and a six-exchange case visiting
+all 5,040 states. Independent relative-permutation cycle counts certify minimum
+distances, all nearest outcomes, and the full exchange-word tie rule. Additional
+checks cover exact blocking duos, stable starts, ownership/provenance, complete
+SVG frames, actual CLI JSON/text/exports, and protected failures.
 
 This terminal project adds no dependencies or browser assets. Its CLI, tests,
 preference drafts, and generated diagrams stay outside the Pages bundle.

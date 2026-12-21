@@ -50,7 +50,7 @@ You can also use
 | [Decant](decant/) | A browser pouring table and CLI. Try custom splits, undo pours, ask for hints under either objective, inspect reachable fills, and save remaining routes as SVGs. |
 | [Telltale](telltale/) | One coin is heavy or light. Record scale observations, choose the best next weighing or an exact minimum worst-case plan, and save question cards or complete strategy trees as SVGs. |
 | [Manyfold](manyfold/) | A browser grammar workbench and CLI. Choose exact tree indices or census a whole parse forest: find forced spans, measure rule use, and save trees, maps, or JSON. |
-| [Favor](favor/) | Same ranks, different offers. Trace proposals from either side, census every stable pairing, find unavoidable partners, and save a map of the possible pairs as SVG. |
+| [Favor](favor/) | Same ranks, different offers. Trace proposals, census stable pairings, or repair any assignment with the fewest partner exchanges. SVG maps and complete repair routes included. |
 | [CUDA name game](cuda-name-game/) | A 20-variant CUDA naming/flag investigation on Ampere and Turing, with FP32 tasks and FP16/BF16/INT8/INT4 GEMMs. Repeated timings, correctness oracles, and a reproducible PTXAS disassembly/debugger proof of the name check. |
 
 ## A living playground
