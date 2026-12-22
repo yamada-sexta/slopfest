@@ -1528,3 +1528,31 @@ protected failure paths. Rendered and inspected zero-, one-, and six-exchange
 diagrams. All 423 Node tests pass; the vetted build remains 120 browser assets.
 No dependencies or browser assets were added. Scratch profiles, test logs,
 and rendered diagrams remain outside Git and Pages.
+
+## 2026-12-21 — Eight bells to get home
+
+Nightjar is a small original terminal adventure: a blank tram ticket, a dark
+lantern, a letter for the canal keeper, and eight bells before departure.
+Five connected places offer three different rides home and a missed-tram
+ending. Every move, errand, wait, and boarding costs one bell; boarding on
+the eighth succeeds. The map, action costs, and ticket requirement are
+visible, unavailable actions cost nothing, and optional errands change
+who and what comes home with you.
+
+The immutable story engine supports undo even after endings. Exact hints
+search for the richest reachable ending, then the shortest remaining route,
+with menu-order ties. If no ride remains, they suggest undoing. Interactive
+commands, numbered choices, destination shortcuts, complete scripted
+transcripts, JSON snapshots, and versioned route saves make the story
+usable locally. Saves store only validated action history and refuse to
+overwrite existing files; failed loads preserve the current evening.
+
+Seven tests compare all 159 reachable states and 508 transitions with an
+independent rules model, and every hint with a backward dynamic program.
+They cover all endings, the final-bell boundary, terminal undo, immutable
+state ownership, save round-trips and malformed input, actual CLI output,
+interactive commands, failed loads, EOF, and refused overwrites. Played a
+real terminal session through the map, hints, every errand, final-bell
+boarding, and undo into a missed tram. All 430 Node tests pass; the vetted
+static build remains 120 browser assets. No dependencies or browser assets
+were added. Personal routes and verification logs remain outside Git.

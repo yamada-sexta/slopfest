@@ -15,7 +15,7 @@ forge, the billiards tracer, the domino index, the combinator reducer, the
 synchronizing machine lab, the branch-cutting game, the coin-pattern races,
 the perfect-shuffle deck lab, the queue language, the pouring lab,
 the balance-scale lab, the ambiguous-grammar forest, the stable-pairing lab,
-the local server, and the release builder.
+the eight-bell terminal adventure, the local server, and the release builder.
 You can also use
 `python3 -m http.server 4173 --bind 127.0.0.1`.
 
@@ -51,6 +51,7 @@ You can also use
 | [Telltale](telltale/) | One coin is heavy or light. Record scale observations, choose the best next weighing or an exact minimum worst-case plan, and save question cards or complete strategy trees as SVGs. |
 | [Manyfold](manyfold/) | A browser grammar workbench and CLI. Choose exact tree indices or census a whole parse forest: find forced spans, measure rule use, and save trees, maps, or JSON. |
 | [Favor](favor/) | Same ranks, different offers. Trace proposals, census stable pairings, or repair any assignment with the fewest partner exchanges. SVG maps and complete repair routes included. |
+| [Nightjar](nightjar/) | Eight bells before the last tram. A terminal story with a visible map, three ways home, undo, portable route saves, and hints that salvage the richest reachable ending. |
 | [CUDA name game](cuda-name-game/) | A 20-variant CUDA naming/flag investigation on Ampere and Turing, with FP32 tasks and FP16/BF16/INT8/INT4 GEMMs. Repeated timings, correctness oracles, and a reproducible PTXAS disassembly/debugger proof of the name check. |
 
 ## A living playground
